@@ -24,6 +24,7 @@ Il progetto usa file JSON locali e testi UI da file i18n. I marker principali so
 - `/racconti` racconti dimostrativi e temi filtrabili
 - `/cronologia` eventi storici, sismici, persone, emigrazione e tradizioni orali, ciascuno con fonti e stato di verifica
 - `/fonti` registro delle fonti consultate
+- `/suggerimenti` bozza privata di una proposta con passaggio manuale al canale ufficiale del Comune
 - `/privacy-cookie` privacy/cookie demo e gestione consenso
 - `/**` pagina 404
 
@@ -50,6 +51,7 @@ Il progetto usa file JSON locali e testi UI da file i18n. I marker principali so
 - Errori globali Angular/browser e Core Web Vitals CLS, INP, LCP e TTFB raccolti da `ApplicationMonitoringService`; gli eventi `radici:application-error` e `radici:web-vital` sono disponibili localmente come punto d'integrazione. Non vengono inviati dati a terze parti senza configurare un trasporto e il consenso richiesto.
 - PWA con shell, dati, traduzioni e immagini gia consultate disponibili offline
 - Pacchetti offline scaricabili per singolo luogo, racconto o itinerario, con aggiornamento, rimozione e indicazione di dimensione/data
+- Suggerimenti visitatori: bozza temporanea in sessione, senza invio a Radici; invio manuale tramite canale comunale verificato
 - Le tile OpenStreetMap restano online e non vengono memorizzate offline
 
 ## Struttura dati
@@ -142,6 +144,10 @@ npm run test:publication-readiness
 Il gate rifiuta luoghi privi di fonti e verifica sul posto, itinerari non rilevati, affermazioni storiche/culturali non verificate, racconti mock o testimonianze senza evidenza di consenso, immagini non inventariate o senza autore, fonte, licenza e attribuzione. Scansiona sia `src/assets/images` sia le immagini statiche in `public`. Render esegue il gate prima di creare il sito distribuibile; finche il controllo fallisce, il deploy e bloccato. `npm run build` resta disponibile per verifica tecnica locale e non costituisce approvazione alla pubblicazione.
 
 Le categorie `verified`, `to-verify` e `research` descrivono stati distinti: non promuovere automaticamente un contenuto. Consultare la [tabella di verifica e il piano editoriale](./docs/audit-pubblicazione.md); i dati storici esistenti non vengono corretti senza verifica e approvazione umana.
+
+## Suggerimenti dei visitatori
+
+La pagina `/suggerimenti` consente di preparare una proposta in IT/EN/FR, conservarla nella sessione della scheda e copiarla per l'invio manuale al modulo ufficiale del Comune. Non è un modulo di invio a Radici: non vengono raccolti contatti né caricati i testi al backend. La bozza è temporanea e non cifrata; non inserire dati personali o riservati. Il modulo esterno richiede connessione e applica la propria informativa. Requisiti, valutazione, criteri di successo e note editoriali sono documentati in [docs/evolutive/visitor-suggestion-mvp.md](./docs/evolutive/visitor-suggestion-mvp.md).
 
 ## App mobile
 

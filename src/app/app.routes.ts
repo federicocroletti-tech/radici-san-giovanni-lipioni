@@ -33,6 +33,11 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'suggerimenti',
+    loadComponent: () =>
+      import('./pages/suggestions/suggestions.page').then((component) => component.SuggestionsPage),
+  },
+  {
     path: 'admin',
     loadComponent: () =>
       import('./pages/editorial-admin/editorial-admin.page').then(

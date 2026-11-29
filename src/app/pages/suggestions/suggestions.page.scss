@@ -1,0 +1,52 @@
+.suggestion-card {
+  max-width: 760px;
+  margin-bottom: 3rem;
+}
+
+.suggestion-card form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.suggestion-card textarea {
+  width: 100%;
+  min-height: 9rem;
+  resize: vertical;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0.8rem;
+  font: inherit;
+  line-height: 1.5;
+}
+
+.suggestion-card textarea:focus-visible {
+  outline: 3px solid #1f6f54;
+  outline-offset: 2px;
+}
+
+.suggestion-card textarea[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.suggestion-card label {
+  font-weight: 700;
+}
+
+.character-count {
+  margin: 0;
+  color: var(--color-muted);
+  text-align: end;
+}
+
+.privacy-note {
+  padding: 0.8rem;
+  border-inline-start: 4px solid var(--color-secondary);
+  background: var(--color-surface-alt);
+}
+
+.success-message {
+  color: var(--color-secondary);
+  font-weight: 700;
+}

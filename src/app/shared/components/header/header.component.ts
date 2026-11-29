@@ -50,6 +50,9 @@ import { LanguageSwitcherComponent } from '../language-switcher/language-switche
         <a routerLink="/racconti" routerLinkActive="active" (click)="menuOpen.set(false)">{{
           i18n.t('nav.stories')
         }}</a>
+        <a routerLink="/suggerimenti" routerLinkActive="active" (click)="menuOpen.set(false)">{{
+          i18n.t('nav.suggestions')
+        }}</a>
         <app-language-switcher />
         <button type="button" class="button small" (click)="openChat()">
           {{ i18n.t('nav.chatbot') }}

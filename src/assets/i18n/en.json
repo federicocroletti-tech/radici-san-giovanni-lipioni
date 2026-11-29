@@ -44,6 +44,7 @@
     "stories": "Stories",
     "timeline": "Timeline",
     "sourceRegistry": "Sources",
+    "suggestions": "Suggestions",
     "privacy": "Privacy and Cookies",
     "chatbot": "Chatbot"
   },
@@ -198,7 +199,8 @@
     "sections": [
       "Data controller: independent cultural project Radici di San Giovanni Lipioni. Privacy contact and registered office: Information to verify.",
       "Radici di San Giovanni Lipioni is an independent cultural project and does not represent the Municipality of San Giovanni Lipioni.",
-      "The demo does not include accounts, public forms, payments or user uploads.",
+      "The demo has no accounts, payments or uploads. The Suggestions page keeps one draft in this tab's sessionStorage and does not send it to Radici; the draft is cleared when the tab session ends.",
+      "If you choose to open and submit the Municipality's external form, its privacy notice governs that data processing.",
       "localStorage is used for selected language, cookie preferences and non-sensitive UI state.",
       "Cookie preferences are stored in localStorage and can be reset by the user from the privacy page or footer.",
       "AnalyticsService is mock: no real analytics script is loaded before explicit consent.",
@@ -208,6 +210,37 @@
       "Main geographic markers come from public OpenStreetMap sources; stories, editorial text, images and accessibility must be verified before real publication.",
       "Favorites and visited places are stored only in this device's localStorage. Location is requested only after an explicit action and is not stored. Map tiles come from OpenStreetMap and are not available offline."
     ]
+  },
+  "suggestions": {
+    "eyebrow": "Visitor contribution",
+    "title": "Suggest an improvement",
+    "intro": "Prepare a proposal to improve the guide. The draft stays in this tab: Radici does not receive it or send it automatically.",
+    "online": "Connection available. Sending still requires an explicit action on the official website.",
+    "offline": "You are offline. The draft remains available in this tab.",
+    "loading": "Restoring the local draft…",
+    "messageLabel": "Your suggestion",
+    "messageHelp": "20 to 500 characters. Do not include names, contact details or sensitive information.",
+    "privacy": "The draft is stored only for this tab session. Copy and submit it yourself through the municipal form; Radici does not transmit or publish it.",
+    "saveDraft": "Save draft",
+    "saving": "Saving…",
+    "saved": "Draft saved only in this tab; it has not been sent.",
+    "saveError": "The draft could not be saved in this tab. The text remains in the field: copy it before leaving or try again.",
+    "retrySave": "Try saving again",
+    "clearSavedDraft": "Delete the saved draft",
+    "deleteDraft": "Delete the draft from this tab",
+    "copyDraft": "Copy text",
+    "copied": "Text copied. Paste it into the official form yourself.",
+    "copyError": "Copy failed. Select and copy the text manually.",
+    "handoffTitle": "Send the proposal to the Municipality",
+    "handoffText": "The official form includes the “Ideas and proposals” category. Open it when you are ready to copy the text: Radici does not transfer data to the Municipality.",
+    "externalPrivacy": "The external form requires personal data and acceptance of its privacy notice. It opens in a new tab and may only be available online.",
+    "openOfficialForm": "Open the official ideas and proposals form",
+    "callMunicipality": "Call the Municipality",
+    "validation": {
+      "required": "Enter a suggestion before saving it.",
+      "tooShort": "The suggestion must be at least 20 characters long.",
+      "tooLong": "The suggestion cannot exceed 500 characters."
+    }
   },
   "location": {
     "kicker": "Village map",
@@ -299,6 +332,11 @@
       "title": "Sources | Radici San Giovanni Lipioni",
       "description": "List of sources consulted by the Radici San Giovanni Lipioni digital guide.",
       "canonical": "/fonti"
+    },
+    "suggestions": {
+      "title": "Suggestions | Radici San Giovanni Lipioni",
+      "description": "Prepare a guide proposal and submit it manually through the Municipality's official channel.",
+      "canonical": "/suggerimenti"
     },
     "privacy": {
       "title": "Privacy and Cookies | Radici San Giovanni Lipioni",

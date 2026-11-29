@@ -82,6 +82,9 @@ import { PlaceCardComponent } from '../../shared/components/place-card/place-car
         <h2>{{ i18n.t('home.finalCtaTitle') }}</h2>
         <p>{{ i18n.t('home.finalCtaText') }}</p>
         <a class="button" routerLink="/esplora">{{ i18n.t('actions.exploreMap') }}</a>
+        <a class="button secondary" routerLink="/suggerimenti">{{
+          i18n.t('nav.suggestions')
+        }}</a>
       </div>
     </section>
   `,

@@ -44,6 +44,7 @@
     "stories": "Racconti",
     "timeline": "Cronologia",
     "sourceRegistry": "Fonti",
+    "suggestions": "Suggerimenti",
     "privacy": "Privacy e Cookie",
     "chatbot": "Chatbot"
   },
@@ -198,7 +199,8 @@
     "sections": [
       "Titolare del trattamento: progetto culturale indipendente Radici di San Giovanni Lipioni. Contatto privacy e sede: Informazione da verificare.",
       "Radici di San Giovanni Lipioni è un progetto culturale indipendente e non rappresenta il Comune di San Giovanni Lipioni.",
-      "La demo non prevede account, form pubblici, pagamenti o upload di contenuti da parte degli utenti.",
+      "La demo non prevede account, pagamenti o upload. La pagina Suggerimenti conserva una sola bozza in sessionStorage della scheda e non la invia a Radici; la bozza viene eliminata al termine della sessione della scheda.",
+      "Se scegli di aprire e inviare il modulo esterno del Comune, il trattamento dei dati è disciplinato dall'informativa del Comune.",
       "Il localStorage viene usato per lingua selezionata, preferenze cookie e stato UI non sensibile.",
       "Le preferenze cookie sono conservate in localStorage e possono essere reimpostate dall'utente dalla pagina privacy o dal footer.",
       "AnalyticsService e mock: nessuno script analytics reale viene caricato prima del consenso esplicito.",
@@ -208,6 +210,37 @@
       "I marker geografici principali derivano da fonti pubbliche OpenStreetMap; racconti, testi editoriali, immagini e accessibilita devono essere verificati prima della pubblicazione reale.",
       "Preferiti e luoghi visitati vengono salvati solo nel localStorage del dispositivo. La posizione viene richiesta solo su azione esplicita e non viene memorizzata. Le tile della mappa arrivano da OpenStreetMap e non sono disponibili offline."
     ]
+  },
+  "suggestions": {
+    "eyebrow": "Contributo dei visitatori",
+    "title": "Suggerisci un miglioramento",
+    "intro": "Prepara una proposta per migliorare la guida. La bozza resta in questa scheda: Radici non la riceve e non la invia automaticamente.",
+    "online": "Connessione disponibile. L'invio richiede comunque un'azione esplicita sul sito ufficiale.",
+    "offline": "Sei offline. La bozza resta disponibile in questa scheda.",
+    "loading": "Recupero della bozza locale…",
+    "messageLabel": "Il tuo suggerimento",
+    "messageHelp": "Da 20 a 500 caratteri. Non inserire nomi, recapiti o informazioni sensibili.",
+    "privacy": "La bozza è salvata solo nella sessione di questa scheda. Copiala e inviala tu dal modulo comunale; non è trasmessa né pubblicata da Radici.",
+    "saveDraft": "Salva bozza",
+    "saving": "Salvataggio…",
+    "saved": "Bozza salvata solo in questa scheda; non è stata inviata.",
+    "saveError": "Non è stato possibile salvare la bozza in questa scheda. Il testo resta nel campo: copialo prima di uscire oppure riprova.",
+    "retrySave": "Riprova a salvare",
+    "clearSavedDraft": "Elimina la bozza salvata",
+    "deleteDraft": "Elimina la bozza da questa scheda",
+    "copyDraft": "Copia il testo",
+    "copied": "Testo copiato. Incollalo tu nel modulo ufficiale.",
+    "copyError": "Copia non riuscita. Seleziona e copia il testo manualmente.",
+    "handoffTitle": "Invia la proposta al Comune",
+    "handoffText": "Il modulo ufficiale include la categoria “Idee e proposte”. Aprilo solo quando sei pronto a copiare il testo: Radici non trasferisce dati al Comune.",
+    "externalPrivacy": "Il modulo esterno richiede dati personali e accettazione della sua informativa. Si apre in una nuova scheda e può essere disponibile solo online.",
+    "openOfficialForm": "Apri il modulo ufficiale per idee e proposte",
+    "callMunicipality": "Chiama il Comune",
+    "validation": {
+      "required": "Scrivi un suggerimento prima di salvarlo.",
+      "tooShort": "Il suggerimento deve contenere almeno 20 caratteri.",
+      "tooLong": "Il suggerimento non può superare 500 caratteri."
+    }
   },
   "location": {
     "kicker": "Mappa del paese",
@@ -299,6 +332,11 @@
       "title": "Fonti | Radici San Giovanni Lipioni",
       "description": "Elenco delle fonti consultate dalla guida digitale Radici San Giovanni Lipioni.",
       "canonical": "/fonti"
+    },
+    "suggestions": {
+      "title": "Suggerimenti | Radici San Giovanni Lipioni",
+      "description": "Prepara una proposta per la guida e inviala manualmente tramite il canale ufficiale del Comune.",
+      "canonical": "/suggerimenti"
     },
     "privacy": {
       "title": "Privacy e Cookie | Radici San Giovanni Lipioni",

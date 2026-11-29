@@ -44,6 +44,7 @@
     "stories": "Récits",
     "timeline": "Chronologie",
     "sourceRegistry": "Sources",
+    "suggestions": "Suggestions",
     "privacy": "Confidentialité et cookies",
     "chatbot": "Chatbot"
   },
@@ -198,7 +199,8 @@
     "sections": [
       "Responsable du traitement : projet culturel indépendant Radici di San Giovanni Lipioni. Contact confidentialité et siège : Information à vérifier.",
       "Radici di San Giovanni Lipioni est un projet culturel indépendant et ne représente pas la Commune de San Giovanni Lipioni.",
-      "La démo ne prévoit pas de comptes, formulaires publics, paiements ni téléversements de contenus par les utilisateurs.",
+      "La démo ne prévoit ni comptes, ni paiements, ni téléversements. La page Suggestions conserve un seul brouillon dans le sessionStorage de cet onglet et ne l’envoie pas à Radici ; le brouillon est supprimé à la fin de la session de l’onglet.",
+      "Si tu choisis d’ouvrir et d’envoyer le formulaire externe de la Commune, son avis de confidentialité régit ce traitement des données.",
       "Le localStorage est utilisé pour la langue sélectionnée, les préférences cookies et l’état d’interface non sensible.",
       "Les préférences cookies sont conservées dans localStorage et peuvent être réinitialisées depuis la page confidentialité ou le footer.",
       "AnalyticsService est fictif : aucun script d’analyse réel n’est chargé avant consentement explicite.",
@@ -208,6 +210,37 @@
       "Les principaux marqueurs géographiques proviennent de sources publiques OpenStreetMap ; les récits, textes éditoriaux, images et informations d’accessibilité doivent être vérifiés avant publication réelle.",
       "Les favoris et lieux visités sont conservés uniquement dans le localStorage de cet appareil. La position n’est demandée qu’après une action explicite et n’est pas enregistrée. Les tuiles de carte viennent d’OpenStreetMap et ne sont pas disponibles hors ligne."
     ]
+  },
+  "suggestions": {
+    "eyebrow": "Contribution des visiteurs",
+    "title": "Proposer une amélioration",
+    "intro": "Prépare une proposition pour améliorer le guide. Le brouillon reste dans cet onglet : Radici ne le reçoit pas et ne l’envoie pas automatiquement.",
+    "online": "Connexion disponible. L’envoi nécessite tout de même une action explicite sur le site officiel.",
+    "offline": "Tu es hors ligne. Le brouillon reste disponible dans cet onglet.",
+    "loading": "Récupération du brouillon local…",
+    "messageLabel": "Ta suggestion",
+    "messageHelp": "De 20 à 500 caractères. N’inclus ni noms, ni coordonnées, ni informations sensibles.",
+    "privacy": "Le brouillon est conservé uniquement pendant la session de cet onglet. Copie-le et envoie-le toi-même via le formulaire communal ; Radici ne le transmet ni ne le publie.",
+    "saveDraft": "Enregistrer le brouillon",
+    "saving": "Enregistrement…",
+    "saved": "Brouillon enregistré uniquement dans cet onglet ; il n’a pas été envoyé.",
+    "saveError": "Impossible d’enregistrer le brouillon dans cet onglet. Le texte reste dans le champ : copie-le avant de quitter ou réessaie.",
+    "retrySave": "Réessayer l’enregistrement",
+    "clearSavedDraft": "Supprimer le brouillon enregistré",
+    "deleteDraft": "Supprimer le brouillon de cet onglet",
+    "copyDraft": "Copier le texte",
+    "copied": "Texte copié. Colle-le toi-même dans le formulaire officiel.",
+    "copyError": "Échec de la copie. Sélectionne et copie le texte manuellement.",
+    "handoffTitle": "Envoyer la proposition à la Commune",
+    "handoffText": "Le formulaire officiel propose la catégorie « Idées et propositions ». Ouvre-le lorsque tu es prêt à copier le texte : Radici ne transfère aucune donnée à la Commune.",
+    "externalPrivacy": "Le formulaire externe demande des données personnelles et l’acceptation de son avis de confidentialité. Il s’ouvre dans un nouvel onglet et peut être accessible uniquement en ligne.",
+    "openOfficialForm": "Ouvrir le formulaire officiel d’idées et propositions",
+    "callMunicipality": "Appeler la Commune",
+    "validation": {
+      "required": "Écris une suggestion avant de l’enregistrer.",
+      "tooShort": "La suggestion doit contenir au moins 20 caractères.",
+      "tooLong": "La suggestion ne peut pas dépasser 500 caractères."
+    }
   },
   "location": {
     "kicker": "Carte du village",
@@ -299,6 +332,11 @@
       "title": "Sources | Radici San Giovanni Lipioni",
       "description": "Liste des sources consultées par le guide numérique Radici San Giovanni Lipioni.",
       "canonical": "/fonti"
+    },
+    "suggestions": {
+      "title": "Suggestions | Radici San Giovanni Lipioni",
+      "description": "Prépare une proposition pour le guide et transmets-la manuellement via le canal officiel de la Commune.",
+      "canonical": "/suggerimenti"
     },
     "privacy": {
       "title": "Confidentialité et cookies | Radici San Giovanni Lipioni",
