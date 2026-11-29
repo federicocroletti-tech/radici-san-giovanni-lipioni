@@ -126,7 +126,7 @@ Completato in Auth0 (configurazione esistente):
 
 Stato del deployment personale (verificato il 2026-11-29):
 
-- [x] Progetto Vercel collegato al repository; deployment Production `9BkB9cx42oNRTvXTEPaArd2jtoPU` in stato Ready.
+- [x] Progetto Vercel collegato al repository; deployment Production del commit `59051b5` (`Hw5hr4uC4j6wP9eG8sgEPViA9Qpd`) in stato Ready.
 - [x] Store Blob privato `radici-editorial-assets` collegato al progetto.
 - [x] Variabili PostgreSQL e OIDC impostate in Vercel; non conservarne i valori in repository o documentazione.
 - [x] Dominio Vercel configurato in Auth0 e permesso `editorial:access` assegnato alla SPA.
@@ -134,7 +134,8 @@ Stato del deployment personale (verificato il 2026-11-29):
 - [x] Verificati in produzione `/api/health/live` e `/health/live` (200) e `/api/v1/editorial/me` senza token (401 atteso); anche l'alias di produzione risponde correttamente.
 - [x] Schema additivo `001_editorial_schema.sql` applicato a Neon `production`; `schema_migrations` conferma la migrazione.
 - [x] Import legacy additivo verificato: 27 contenuti, 27 documenti, 69 traduzioni, 49 relazioni e 27 eventi audit; tutte le schede restano in `draft`.
-- [ ] Correggere `DATABASE_URL` in Vercel: i log runtime mostrano `getaddrinfo ENOTFOUND base`, quindi la funzione non raggiunge l'host Neon e le collezioni pubbliche rispondono 500. Usare la stringa pooled generata da Neon per il branch `production`/database `neondb`; non copiare il valore nei log o nel repository, poi ridistribuire.
+- [x] Corretto `DATABASE_URL` in Vercel per Production e Preview usando la stringa pooled TLS generata da Neon per il branch `production`, database `neondb` e ruolo `neondb_owner`. Il valore è stato inserito solo nel campo segreto della dashboard.
+- [ ] Ridistribuire Production dal commit `59051b5`: Vercel ha richiesto una verifica d'identità via codice inviato all'email dell'account; il redeploy è in attesa di tale verifica e non è ancora iniziato.
 - [ ] Dopo il redeploy, verificare gli endpoint pubblici (attesi `200` con array vuoti finché tutti i contenuti restano in bozza) e `/api/v1/editorial/me` (atteso `401` senza token).
 - [ ] Completare il login/callback OIDC e il collaudo di CRUD, workflow, upload privato, logout e fallback offline.
 - [ ] Creare il primo account admin con `BOOTSTRAP_ADMIN_SUBJECT`, email e nome tramite il subject OIDC reale; rimuovere le variabili di bootstrap dopo l'operazione.
