@@ -126,12 +126,14 @@ Completato in Auth0 (configurazione esistente):
 
 Stato del deployment personale (verificato il 2026-11-29):
 
-- [x] Progetto Vercel collegato al repository; deployment Production `HKgUBitnY11C4Cfb2gsHCC4x8RYr` in stato Ready.
+- [x] Progetto Vercel collegato al repository; deployment Production `9BkB9cx42oNRTvXTEPaArd2jtoPU` in stato Ready.
 - [x] Store Blob privato `radici-editorial-assets` collegato al progetto.
 - [x] Variabili PostgreSQL e OIDC impostate in Vercel; non conservarne i valori in repository o documentazione.
 - [x] Dominio Vercel configurato in Auth0 e permesso `editorial:access` assegnato alla SPA.
-- [ ] Il probe di produzione ha mostrato che `/api/health/live` e `/health/live` restituiscono 404 Vercel: il deployment precedente includeva la funzione ma non inoltrava i percorsi annidati. La correzione in `vercel.json` e `api/index.mjs` è pronta; serve un nuovo deployment e una verifica live prima di considerare l'API attiva.
-- [ ] Verificare endpoint health, API pubbliche e callback OIDC dopo il nuovo deployment; il database remoto non è ancora migrato e la console non è pronta per l'uso editoriale.
+- [x] Corretto il routing Vercel sostituendo la route dinamica con `api/index.mjs` e rewrite esplicite dei percorsi annidati.
+- [x] Verificati in produzione `/api/health/live` e `/health/live` (200) e `/api/v1/editorial/me` senza token (401 atteso); anche l'alias di produzione risponde correttamente.
+- [ ] Verificare gli endpoint pubblici dopo la migrazione: il database Neon non è ancora migrato e la console non è pronta per l'uso editoriale.
+- [ ] Completare il login/callback OIDC e il collaudo di CRUD, workflow, upload privato, logout e fallback offline.
 - [ ] Eseguire `npm run api:migrate` sul database reale solo dopo aver verificato database e backup.
 - [ ] Eseguire il dry-run dell'import legacy, controllare il report e solo poi importare in modo additivo con `--apply`; JSON originali e migrazioni non devono essere cancellati.
 - [ ] Creare il primo account admin con `BOOTSTRAP_ADMIN_SUBJECT`, email e nome tramite il subject OIDC reale; rimuovere le variabili di bootstrap dopo l'operazione.
