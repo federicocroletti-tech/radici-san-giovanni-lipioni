@@ -38,6 +38,7 @@ export function createEditorialApp({ repository, authenticate, assetStorage }) {
 
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
   app.use(helmet());
   app.use((request, response, next) => {
     const configuredOrigins =

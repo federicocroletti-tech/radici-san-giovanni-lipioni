@@ -113,7 +113,7 @@ Completato nel repository:
 
 Provider personali creati:
 
-- [x] Neon Free: progetto `radici-editorial` (`lucky-hall-98953634`), regione AWS Europe Central 1 (Francoforte). Il piano visualizzato include 1 GB per progetto, scale-to-zero e 10 branch; il database è vuoto e non ha ancora ricevuto migrazioni o import.
+- [x] Neon Free: progetto `radici-editorial` (`lucky-hall-98953634`), regione AWS Europe Central 1 (Francoforte). Il branch di backup `backup-before-editorial-migration-20261129` è stato creato prima delle modifiche.
 - [x] Vercel Hobby: store Blob `radici-editorial-assets`, regione Francoforte, accesso **privato**. Allowance attuale visualizzata per Hobby: 1 GB, 10.000 operazioni semplici, 2.000 avanzate e 10 GB trasferimento Blob; monitorare i limiti prima del rollout.
 - [x] SDK Blob fissato a `2.4.0`: mantiene l'accesso privato richiesto e `npm audit --omit=dev` non segnala vulnerabilità nel grafo runtime.
 - [x] Vercel Hobby risulta già attivo nell'account personale. Nessuna risorsa Render nuova è stata creata.
@@ -132,12 +132,15 @@ Stato del deployment personale (verificato il 2026-11-29):
 - [x] Dominio Vercel configurato in Auth0 e permesso `editorial:access` assegnato alla SPA.
 - [x] Corretto il routing Vercel sostituendo la route dinamica con `api/index.mjs` e rewrite esplicite dei percorsi annidati.
 - [x] Verificati in produzione `/api/health/live` e `/health/live` (200) e `/api/v1/editorial/me` senza token (401 atteso); anche l'alias di produzione risponde correttamente.
-- [ ] Verificare gli endpoint pubblici dopo la migrazione: il database Neon non è ancora migrato e la console non è pronta per l'uso editoriale.
+- [x] Schema additivo `001_editorial_schema.sql` applicato a Neon `production`; `schema_migrations` conferma la migrazione.
+- [x] Import legacy additivo verificato: 27 contenuti, 27 documenti, 69 traduzioni, 49 relazioni e 27 eventi audit; tutte le schede restano in `draft`.
+- [ ] Correggere `DATABASE_URL` in Vercel: i log runtime mostrano `getaddrinfo ENOTFOUND base`, quindi la funzione non raggiunge l'host Neon e le collezioni pubbliche rispondono 500. Usare la stringa pooled generata da Neon per il branch `production`/database `neondb`; non copiare il valore nei log o nel repository, poi ridistribuire.
+- [ ] Dopo il redeploy, verificare gli endpoint pubblici (attesi `200` con array vuoti finché tutti i contenuti restano in bozza) e `/api/v1/editorial/me` (atteso `401` senza token).
 - [ ] Completare il login/callback OIDC e il collaudo di CRUD, workflow, upload privato, logout e fallback offline.
-- [ ] Eseguire `npm run api:migrate` sul database reale solo dopo aver verificato database e backup.
-- [ ] Eseguire il dry-run dell'import legacy, controllare il report e solo poi importare in modo additivo con `--apply`; JSON originali e migrazioni non devono essere cancellati.
 - [ ] Creare il primo account admin con `BOOTSTRAP_ADMIN_SUBJECT`, email e nome tramite il subject OIDC reale; rimuovere le variabili di bootstrap dopo l'operazione.
 - [ ] Provare login, callback, refresh token, CRUD, workflow, upload privato, logout e fallback offline in produzione.
 - [ ] Definire backup/restoration del database e retention/monitoraggio dello storage prima di affidare contenuti reali alla console.
+
+Il middleware di rate limiting configura un hop proxy (`trust proxy: 1`) per interpretare correttamente gli header inoltrati da Vercel e non registrare errori di validazione Express in produzione.
 
 Limiti e costi da tenere presenti: Neon Free è senza costo fino alle allowance del piano e va in scale-to-zero; Vercel Hobby e Blob hanno le allowance indicate sopra. Hobby è destinato a progetti personali/non commerciali; un eventuale uso commerciale o il superamento delle quote richiede di verificare le condizioni e i prezzi aggiornati. Le quote si applicano anche agli altri progetti dell'account; controllare dashboard e prezzi prima di superare i limiti. Nessuna credenziale è stata salvata nella documentazione.
