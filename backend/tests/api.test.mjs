@@ -146,6 +146,7 @@ after(async () => {
 test('public collections keep the JSON-compatible shape without editorial metadata', async () => {
   const response = await fetch(`${baseUrl}/api/v1/public/places`);
   assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.deepEqual(await response.json(), [
     {
       id: 'place-one',

@@ -84,6 +84,7 @@ export function createEditorialApp({ repository, authenticate, assetStorage }) {
     try {
       const { limit, offset } = readPagination(request);
       const records = await repository.listPublic(request.params.resource, { limit, offset });
+      response.set('Cache-Control', 'no-store');
       response.json(records.map((record) => toPublicContent(record, request.params.resource)));
     } catch (error) {
       next(error);
