@@ -175,7 +175,7 @@ Esecuzione sul worktree del 28 novembre 2026:
 |---|---|---|
 | `npm run validate:places` | PASS | 15 luoghi (8 localizzati, 7 senza coordinate), 21 immagini inventariate, 4 fonti, 2 eventi cronologici e 3 itinerari strutturalmente validi. |
 | `npm run test:place-validation` | PASS | 36 test di coordinate, luoghi, fonti, cronologia, itinerari e gate di pubblicazione. |
-| `npm run validate:publication-ready` | BLOCCO ATTESO | Exit code 1, **86 rilievi**: 19 immagini senza diritti documentati, 15 luoghi non approvati, 3 itinerari non rilevati, 2 claim storici/culturali non verificati e 3 racconti mock. Render non puo distribuire il sito. |
+| `npm run validate:publication-ready` | BLOCCO ATTESO | Exit code 1, **86 rilievi**: 19 immagini senza diritti documentati, 15 luoghi non approvati, 3 itinerari non rilevati, 2 claim storici/culturali non verificati e 3 racconti mock. La configurazione dichiara che questo gate deve impedire un nuovo deploy; non rimuove il prototipo già online. |
 | `npm run lint` | PASS | Tutti i file superano Angular lint. |
 | `npm run build` | PASS | Bundle browser/server creati, 7 route prerenderizzate; restano warning CommonJS di dipendenze `canvg`/`jspdf`, non bloccanti. |
 | `npm test` | PASS | Vitest: 17/17 test. |
@@ -190,4 +190,4 @@ Il passaggio di build e test certifica soltanto il funzionamento tecnico. Il ril
 - `npm run quality:ci` superato sul commit `bdd88d4`: lint, validatori, 50 test unitari, `npm audit` senza vulnerabilità, build con 10 route, 25 test Playwright (6/6 flussi critici) e 1 test di produzione.
 - Dopo gli aggiornamenti di fonti e privacy su `main`, `npm test` (50 test), lint, `npm run validate:places` e build sono stati rieseguiti e superati.
 - `npm run validate:publication-ready` continua a fallire con 86 rilievi; è il comportamento previsto dal gate, non un errore dei test di prototipo.
-- Il commit `bdd88d4` è stato verificato byte-per-byte sul bundle JavaScript live. Dopo i successivi push, `sources.json` live è rimasto alla versione precedente (`consultedAt: 2026-11-12`); i commit `932b2da` e `f54b31d` sono su `main`, ma non risultano distribuiti perché il gate Render blocca la pubblicazione.
+- Il bundle JavaScript live coincide byte-per-byte con quello locale; con richieste cache-busted, `sources.json` e `it.json` live sono semanticamente identici ai file del build corrente e includono l'aggiornamento della fonte diocesana e dell'informativa privacy. Una prima risposta cacheata era obsoleta. La configurazione `render.yaml` dichiara il gate di pubblicazione, che fallisce localmente con 86 rilievi: verificare i log/impostazioni Render per capire come sia avvenuto l'aggiornamento live, senza dedurre il comportamento del deploy dal solo HTTP 200.
