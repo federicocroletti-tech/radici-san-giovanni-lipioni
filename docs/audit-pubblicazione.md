@@ -1,7 +1,7 @@
 # Audit editoriale e gate di pubblicazione
 
 **Progetto:** Radici San Giovanni Lipioni
-**Data dell'audit:** 28 novembre 2026
+**Data dell'audit:** 28 novembre 2026; aggiornamento fonti: 29 novembre 2026
 **Esito:** **pubblicazione non approvata**. I dati applicativi non sono stati modificati per correggere o promuovere affermazioni storiche, coordinate o racconti. Questo documento propone verifiche da svolgere e registra i blocchi di rilascio rilevati. La validazione automatica controlla la presenza della documentazione, non certifica la verita delle affermazioni né sostituisce revisione legale o sopralluogo.
 
 ### Marcatori individuati nei file richiesti
@@ -58,7 +58,9 @@ Nel dataset dei luoghi non risultano orari, giorni di apertura, servizi, recapit
 
 ## 2. Registro delle affermazioni storiche e culturali
 
-Nel registro macchina `sources.json` sono presenti quattro schede, tutte riferite alla chiesa o alla Fontana Vecchia. Una citazione registrata prova che una fonte e stata consultata, non che la tesi sia vera. Ogni affermazione seguente resta da verificare prima di essere presentata come fatto.
+Nel registro macchina `sources.json` sono presenti quattro schede, riferite alla chiesa, alla cappella di Santa Liberata o alla Fontana Vecchia. Una citazione registrata prova che una fonte e stata consultata, non che la tesi sia vera. Ogni affermazione seguente resta da verificare prima di essere presentata come fatto.
+
+Aggiornamento del 29 novembre 2026: la pagina della Diocesi di Trivento e stata ricontrollata e indica la chiesa di Santa Maria delle Grazie come edificio del XVII secolo e la cappella di Santa Liberata come edificio del XVI secolo. Le due affermazioni sono registrate in `sources.json` come evidenza attribuita alla Diocesi, ma restano non approvate nel flusso editoriale; la datazione della chiesa continua a essere discordante tra le fonti.
 
 | Affermazioni da verificare | Evidenza gia presente nel repository | Fonti/evidenze necessarie e criterio di approvazione |
 |---|---|---|

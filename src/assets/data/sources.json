@@ -4,14 +4,20 @@
     "title": "San Giovanni Lipioni",
     "creator": "Diocesi di Trivento",
     "publisher": null,
-    "citation": "La pagina indica la chiesa di Santa Maria delle Grazie come edificio del XVII secolo.",
+    "citation": "La pagina indica la chiesa di Santa Maria delle Grazie come edificio del XVII secolo e la cappella di Santa Liberata come edificio del XVI secolo.",
     "url": "https://www.diocesitrivento.it/diocesi/i-comuni-della-diocesi/san-giovanni-lipioni/39",
-    "consultedAt": "2026-11-12",
+    "consultedAt": "2026-11-29",
     "supports": [
       {
         "placeId": "chiesa-santa-maria",
         "claims": [
           "La Diocesi di Trivento colloca la chiesa di Santa Maria delle Grazie nel XVII secolo."
+        ]
+      },
+      {
+        "placeId": "cappella-santa-liberata",
+        "claims": [
+          "La Diocesi di Trivento colloca la cappella di Santa Liberata nel XVI secolo."
         ]
       }
     ]
