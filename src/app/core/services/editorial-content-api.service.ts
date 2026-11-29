@@ -1,6 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { inject, Injectable, InjectionToken, signal } from '@angular/core';
+import { PLATFORM_ID } from '@angular/core';
 import { catchError, Observable, tap, throwError } from 'rxjs';
 
 export type EditorialContentResource =
@@ -25,6 +26,7 @@ export const EDITORIAL_API_BASE_URL = new InjectionToken<string | null>(
 export class EditorialContentApiService {
   private readonly http = inject(HttpClient);
   private readonly apiBaseUrl = inject(EDITORIAL_API_BASE_URL);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly fallbackResources = signal<ReadonlySet<EditorialContentResource>>(new Set());
 
@@ -32,7 +34,7 @@ export class EditorialContentApiService {
     resource: EditorialContentResource,
     fallbackAssetUrl: string,
   ): Observable<T[]> {
-    if (!this.apiBaseUrl) return this.http.get<T[]>(fallbackAssetUrl);
+    if (!this.apiBaseUrl || !this.isBrowser) return this.http.get<T[]>(fallbackAssetUrl);
 
     const apiUrl = `${this.apiBaseUrl.replace(/\/+$/, '')}/public/${resource}`;
     return this.http.get<T[]>(apiUrl).pipe(

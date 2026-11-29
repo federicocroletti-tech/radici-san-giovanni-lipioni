@@ -1,7 +1,7 @@
 import '@angular/compiler';
 
 import { HttpClient } from '@angular/common/http';
-import { Injector, runInInjectionContext } from '@angular/core';
+import { Injector, PLATFORM_ID, runInInjectionContext } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { ItinerariesService } from './itineraries.service';
 import { PlacesService } from './places.service';
@@ -43,6 +43,7 @@ describe('content data services', () => {
       providers: [
         { provide: HttpClient, useValue: http },
         { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        { provide: PLATFORM_ID, useValue: 'browser' },
         EditorialContentApiService,
       ],
     });
@@ -59,6 +60,7 @@ describe('content data services', () => {
       providers: [
         { provide: HttpClient, useValue: http },
         { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        { provide: PLATFORM_ID, useValue: 'browser' },
         EditorialContentApiService,
       ],
     });
@@ -73,6 +75,7 @@ describe('content data services', () => {
       providers: [
         { provide: HttpClient, useValue: http },
         { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        { provide: PLATFORM_ID, useValue: 'browser' },
         EditorialContentApiService,
       ],
     });
@@ -87,6 +90,7 @@ describe('content data services', () => {
       providers: [
         { provide: HttpClient, useValue: http },
         { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        { provide: PLATFORM_ID, useValue: 'browser' },
         EditorialContentApiService,
       ],
     });
@@ -101,6 +105,7 @@ describe('content data services', () => {
       providers: [
         { provide: HttpClient, useValue: http },
         { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        { provide: PLATFORM_ID, useValue: 'browser' },
         EditorialContentApiService,
       ],
     });

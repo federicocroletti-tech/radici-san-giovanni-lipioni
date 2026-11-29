@@ -6,6 +6,7 @@ export interface EditorialOidcConfiguration {
   authority: string;
   clientId: string;
   apiScope: string;
+  apiAudience?: string;
 }
 
 export const EDITORIAL_OIDC_CONFIGURATION =
@@ -18,7 +19,10 @@ export const EDITORIAL_OIDC_CONFIGURATION =
       const authority = readMeta('editorial-oidc-authority');
       const clientId = readMeta('editorial-oidc-client-id');
       const apiScope = readMeta('editorial-oidc-api-scope');
-      return authority && clientId && apiScope ? { authority, clientId, apiScope } : null;
+      const apiAudience = readMeta('editorial-oidc-api-audience');
+      return authority && clientId && apiScope
+        ? { authority, clientId, apiScope, ...(apiAudience ? { apiAudience } : {}) }
+        : null;
     },
   });
 
@@ -96,6 +100,9 @@ export class EditorialAuthService {
       post_logout_redirect_uri: new URL('/admin', view.location.origin).toString(),
       response_type: 'code',
       scope: `openid profile email ${this.configuration.apiScope}`,
+      ...(this.configuration.apiAudience
+        ? { extraQueryParams: { audience: this.configuration.apiAudience } }
+        : {}),
       automaticSilentRenew: false,
       userStore: new WebStorageStateStore({ store: view.sessionStorage }),
     });

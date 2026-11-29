@@ -1,7 +1,7 @@
 import '@angular/compiler';
 
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Injector, runInInjectionContext } from '@angular/core';
+import { Injector, PLATFORM_ID, runInInjectionContext } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import {
   EDITORIAL_API_BASE_URL,
@@ -14,11 +14,16 @@ function createHttpClient(
   return { get: vi.fn(get) };
 }
 
-function createService(http: { get: ReturnType<typeof vi.fn> }, apiBaseUrl: string | null) {
+function createService(
+  http: { get: ReturnType<typeof vi.fn> },
+  apiBaseUrl: string | null,
+  platformId = 'browser',
+) {
   const injector = Injector.create({
     providers: [
       { provide: HttpClient, useValue: http },
       { provide: EDITORIAL_API_BASE_URL, useValue: apiBaseUrl },
+      { provide: PLATFORM_ID, useValue: platformId },
       EditorialContentApiService,
     ],
   });
@@ -70,6 +75,17 @@ describe('EditorialContentApiService', () => {
     expect(http.get).toHaveBeenNthCalledWith(2, 'assets/data/places.json');
     expect(result).toEqual([records]);
     expect(service.fallbackResources().has('places')).toBe(true);
+  });
+
+  it('uses JSON assets during server-side rendering', () => {
+    const records = [{ id: 'place-one' }];
+    const http = createHttpClient(() => of(records));
+    const service = createService(http, '/api/v1', 'server');
+
+    service.getPublicCollection('places', 'assets/data/places.json').subscribe();
+
+    expect(http.get).toHaveBeenCalledTimes(1);
+    expect(http.get).toHaveBeenCalledWith('assets/data/places.json');
   });
 
   it('does not hide authorization failures behind static content', () => {

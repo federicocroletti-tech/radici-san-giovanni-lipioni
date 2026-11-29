@@ -87,8 +87,39 @@ Ogni mutazione e transizione scrive, in transazione, attore autenticato, entita'
 
 ## Configurazione e comandi
 
-- Frontend: valorizzare in `src/index.html` (o nella variante di deployment) `editorial-api-base-url` con `/api/v1` e i meta tag `editorial-oidc-authority`, `editorial-oidc-client-id`, `editorial-oidc-api-scope`. Registrare `https://<dominio>/admin/callback` e `https://<dominio>/admin` come redirect URI del client OIDC.
+- Frontend: valorizzare in `src/index.html` (o nella variante di deployment) `editorial-api-base-url` con `/api/v1` e i meta tag `editorial-oidc-authority`, `editorial-oidc-client-id`, `editorial-oidc-api-scope`. Per provider come Auth0 che richiedono un'audience API nella richiesta di autorizzazione, valorizzare anche `editorial-oidc-api-audience`. Registrare `https://<dominio>/admin/callback` e `https://<dominio>/admin` come redirect URI del client OIDC.
 - Backend: copiare `.env.example` nell'ambiente del servizio e impostare `DATABASE_URL`, `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_URL`; `ASSET_STORAGE_DIR` deve puntare a storage privato persistente.
+- Auth0: creare un'applicazione SPA e un'API con firma RS256; impostare authority all'issuer del tenant (con slash finale), client ID, audience all'identificativo dell'API e uno scope definito nell'API. Nel backend usare lo stesso issuer e audience e il JWKS URL `${issuer}.well-known/jwks.json`. L'API assegna i ruoli editoriali tramite il subject OIDC registrato in `editorial_users`, non tramite ruoli Auth0. Non inserire segreti nell'HTML: il client SPA usa Authorization Code + PKCE.
 - Eseguire `npm run api:migrate`; creare il primo account con `npm run api:bootstrap-admin` solo dopo aver impostato temporaneamente `BOOTSTRAP_ADMIN_*`; avviare con `npm run api:start`.
 - `npm run api:import:legacy` è non distruttivo e in dry-run per default. Prima di `--apply` su un DB reale verificare backup, ambiente e report.
 - `npm run test:api`, `npm test`, `npm run lint` e `npm run build` verificano API, frontend, lint e bundle. I test API usano PostgreSQL embedded PGlite; non equivalgono a una prova operativa su un server PostgreSQL remoto.
+
+## Stato attivazione personale
+
+Completato nel repository:
+
+- [x] Configurazione runtime Auth0 nella SPA: authority, client ID, audience e scope.
+- [x] Fallback SSR verso i JSON per evitare richieste API interne durante il prerender.
+- [x] CORS backend per localhost e sito Render.
+- [x] Blueprint Render con servizio Node, database PostgreSQL e variabili OIDC.
+- [x] Test frontend: 45 superati.
+- [x] Test API e migrazioni: 18 superati.
+- [x] Build Angular completata con 9 route prerenderate.
+
+Completato in Auth0:
+
+- [x] SPA `Radici San Giovanni Lipioni - Editorial Admin` creata.
+- [x] Callback/logout/web origins configurati per localhost e Render.
+- [x] API `Radici Editorial API` creata con audience `radici-editorial-api`.
+- [x] Permesso `editorial:access` creato con descrizione.
+
+Ancora da completare manualmente nel provider o nel dashboard hosting:
+
+- [ ] Associare l'applicazione SPA all'API Auth0 e assegnare il permesso `editorial:access`.
+- [ ] Creare/attivare il database PostgreSQL e il servizio API tramite il Blueprint Render.
+- [ ] Eseguire `npm run api:migrate` sul database reale.
+- [ ] Importare i JSON con `npm run api:import:legacy -- --apply` dopo verifica del backup.
+- [ ] Creare il primo account admin con `BOOTSTRAP_ADMIN_SUBJECT`, email e nome tramite il subject OIDC reale.
+- [ ] Verificare il dominio reale del servizio API Render e aggiornare il meta tag se il nome differisce dal Blueprint.
+- [ ] Configurare storage persistente per immagini anziche' `/tmp/radici-assets`.
+- [ ] Provare login, callback, refresh token, CRUD, workflow, upload e logout in produzione.

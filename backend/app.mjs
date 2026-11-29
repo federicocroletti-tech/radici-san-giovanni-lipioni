@@ -40,6 +40,30 @@ export function createEditorialApp({ repository, authenticate, assetStorage }) {
   app.disable('x-powered-by');
   app.use(helmet());
   app.use((request, response, next) => {
+    const configuredOrigins =
+      process.env['EDITORIAL_CORS_ORIGINS']
+        ?.split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean) ?? [];
+    const allowedOrigins = new Set([
+      'http://localhost:4200',
+      'https://radici-san-giovanni-lipioni.onrender.com',
+      ...configuredOrigins,
+    ]);
+    const origin = request.headers.origin;
+    if (origin && allowedOrigins.has(origin)) {
+      response.set('Access-Control-Allow-Origin', origin);
+      response.set('Vary', 'Origin');
+      response.set('Access-Control-Allow-Headers', 'Authorization, Content-Type, If-Match');
+      response.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    }
+    if (request.method === 'OPTIONS') {
+      response.status(origin && allowedOrigins.has(origin) ? 204 : 403).end();
+      return;
+    }
+    next();
+  });
+  app.use((request, response, next) => {
     request.requestId = randomUUID();
     response.set('X-Request-Id', request.requestId);
     next();
