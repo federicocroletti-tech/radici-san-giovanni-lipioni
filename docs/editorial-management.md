@@ -126,7 +126,7 @@ Completato in Auth0 (configurazione esistente):
 
 Stato del deployment personale (verificato il 2026-11-29):
 
-- [x] Progetto Vercel collegato al repository; deployment Production corrente `FqvZTWqq4Q2cYf6KF5nvQHm43f3a` in stato Ready sul branch `main`, commit `59051b5`.
+- [x] Progetto Vercel collegato al repository; redeploy correttivo Production `FqvZTWqq4Q2cYf6KF5nvQHm43f3a` del commit `59051b5` in stato Ready.
 - [x] Store Blob privato `radici-editorial-assets` collegato al progetto.
 - [x] Variabili PostgreSQL e OIDC impostate in Vercel; non conservarne i valori in repository o documentazione.
 - [x] Dominio Vercel configurato in Auth0 e permesso `editorial:access` assegnato alla SPA.
@@ -135,9 +135,9 @@ Stato del deployment personale (verificato il 2026-11-29):
 - [x] Schema additivo `001_editorial_schema.sql` applicato a Neon `production`; `schema_migrations` conferma la migrazione.
 - [x] Import legacy additivo verificato: 27 contenuti, 27 documenti, 69 traduzioni, 49 relazioni e 27 eventi audit; tutte le schede importate restano in `draft`.
 - [x] Corretto `DATABASE_URL` in Vercel per Production e Preview usando la stringa pooled TLS generata da Neon per il branch `production`, database `neondb` e ruolo `neondb_owner`. Il valore è stato inserito solo nel campo segreto della dashboard.
-- [x] Ridistribuita Production dal commit `59051b5`; deployment corrente `FqvZTWqq4Q2cYf6KF5nvQHm43f3a` risulta Ready e Current.
+- [x] Ridistribuita Production dal commit `59051b5`; anche il successivo deployment documentale `dca80c1` è risultato Ready e Current.
 - [x] Verificati via HTTP dopo il redeploy `/api/health/live` (200), tutte le collezioni pubbliche (200, array vuoti) e `/api/v1/editorial/me` senza token (401). I contenuti esistenti sono draft; nessun contenuto è stato pubblicato.
-- [x] Nei runtime log del deployment corrente non compare `ENOTFOUND base`; compare un warning informativo di `pg-connection-string` sulla futura semantica di `sslmode=require`, senza errori di connessione.
+- [x] Nei runtime log consultati dopo il deployment `dca80c1` non compare `ENOTFOUND base`; compare un warning informativo di `pg-connection-string` sulla futura semantica di `sslmode=require`, senza errori di connessione.
 - [x] Login e callback OIDC completati; creato il primo admin usando il subject della sessione OIDC autenticata. Il subject e i dati personali non sono riportati qui.
 - [x] Collaudati CRUD e workflow su una scheda tecnica temporanea: creazione, aggiornamento versione, passaggio `draft -> review`, ripristino e archiviazione. La promozione `review -> approved` è stata rifiutata con 422 perché la scheda non soddisfa i requisiti reali di prontezza editoriale; la scheda di prova è rimasta archiviata.
 - [x] Collaudato upload su Blob privato con fixture PNG generata in memoria e registrazione dei diritti; la lettura anonima dell'asset non pubblicato restituisce 404. La scheda e l'asset di test restano archiviati/privati.
