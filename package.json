@@ -56,6 +56,7 @@
     "@capacitor/core": "^8.5.2",
     "@capacitor/ios": "^8.5.2",
     "@types/leaflet": "^1.9.21",
+    "@vercel/blob": "2.4.0",
     "express": "^5.1.0",
     "express-rate-limit": "^8.7.5",
     "file-type": "^22.3.0",
@@ -87,5 +88,8 @@
     "typescript-eslint": "^8.73.0",
     "vitest": "4.1.12",
     "web-vitals": "^5.1.0"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

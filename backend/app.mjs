@@ -45,11 +45,7 @@ export function createEditorialApp({ repository, authenticate, assetStorage }) {
         ?.split(',')
         .map((origin) => origin.trim())
         .filter(Boolean) ?? [];
-    const allowedOrigins = new Set([
-      'http://localhost:4200',
-      'https://radici-san-giovanni-lipioni.onrender.com',
-      ...configuredOrigins,
-    ]);
+    const allowedOrigins = new Set(['http://localhost:4200', ...configuredOrigins]);
     const origin = request.headers.origin;
     if (origin && allowedOrigins.has(origin)) {
       response.set('Access-Control-Allow-Origin', origin);
@@ -79,7 +75,9 @@ export function createEditorialApp({ repository, authenticate, assetStorage }) {
     }),
   );
 
-  app.get('/health/live', (_request, response) => response.status(200).json({ status: 'ok' }));
+  app.get(['/health/live', '/api/health/live'], (_request, response) =>
+    response.status(200).json({ status: 'ok' }),
+  );
 
   app.get('/api/v1/public/:resource', async (request, response, next) => {
     try {
@@ -174,9 +172,7 @@ export function createEditorialApp({ repository, authenticate, assetStorage }) {
         'Content-Disposition': `inline; filename="${request.params.id}"`,
       });
       response.type(asset.mime_type);
-      response.sendFile(assetStorage.resolve(asset.storage_key), (error) => {
-        if (error) next(error);
-      });
+      response.end(await assetStorage.read(asset.storage_key));
     } catch (error) {
       next(error);
     }

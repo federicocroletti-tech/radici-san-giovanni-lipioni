@@ -5,9 +5,9 @@
 1. **Compatibilita (implementata):** i servizi Angular esistenti usano un adapter di lettura API configurabile, con fallback ai JSON in caso di rete offline o API non disponibile. I JSON non sono stati riscritti.
 2. **Contratto e persistenza (implementati):** REST v1 e schema relazionale PostgreSQL; importatore in dry-run predefinito e import additivo esplicito.
 3. **Amministrazione (implementata):** autenticazione OIDC, API CRUD protetta, workflow editoriale, gestione immagini, audit e console Angular all'indirizzo `/admin`. La scheda editoriale è modificabile in JSON, senza intervenire sui file sorgente.
-4. **Attivazione:** configurare backend, OIDC e database per ambiente; mantenere il fallback durante il rollout e rimuoverlo solo con una decisione esplicita.
+4. **Attivazione:** configurare il deployment serverless, OIDC e database; mantenere il fallback durante il rollout e rimuoverlo solo con una decisione esplicita.
 
-Il backend è un servizio Node/Express separato con PostgreSQL. Il provider OIDC e i valori per il deployment restano configurazioni da fornire dall'ambiente: la console non abilita l'accesso finché non sono impostati.
+Il backend è Node/Express: `backend/server.mjs` mantiene l'avvio locale, mentre `api/[...path].mjs` riusa la stessa app come funzione Vercel. PostgreSQL e storage immagini sono provider esterni; credenziali e configurazione OIDC restano variabili d'ambiente. La console non abilita l'accesso finché questi valori non sono impostati.
 
 ## Inventario dei dati esistenti
 
@@ -66,7 +66,7 @@ Ruoli minimi: **editor** crea/modifica bozze e le invia in revisione; **reviewer
 
 ## Upload e registro modifiche
 
-Il server crea un intent con scadenza di 10 minuti; accetta solo JPEG/PNG/WebP, verifica il formato dai byte, limita l'upload a 8 MB, ricodifica l'immagine e la conserva in storage locale privato sotto una chiave generata dal server. L'endpoint pubblico serve solo asset pronti. Il CMS supporta attribuzione, autore, fonte e licenza; per pubblicare un asset i diritti devono essere documentati. Storage object-store, antivirus e quota per utente non sono configurati: in produzione servono volume persistente, backup e controllo operativo. L'upload immagini nel CMS richiede l'API sullo stesso dominio (tipicamente reverse proxy), così il riferimento salvato resta compatibile con il validatore del contenuto.
+Il server crea un intent con scadenza di 10 minuti; accetta solo JPEG/PNG/WebP, verifica il formato dai byte, limita l'upload a 8 MB e ricodifica l'immagine. In locale usa `FileAssetStorage`; su Vercel usa `VercelBlobAssetStorage` con store privato, chiavi generate lato server e lettura mediata dall'API dopo il controllo di pubblicazione. Il CMS supporta attribuzione, autore, fonte e licenza; per pubblicare un asset i diritti devono essere documentati. Restano da definire backup, quota per utente e controllo operativo. Il percorso API è sullo stesso dominio del frontend.
 
 Ogni mutazione e transizione scrive, in transazione, attore autenticato, entita', timestamp, request ID, versione precedente e successiva e motivazione; il log non e' modificabile dagli editor. Segreti e token non vanno salvati nel log. Conservazione e accesso ai log vanno definiti con il titolare del servizio.
 
@@ -88,9 +88,11 @@ Ogni mutazione e transizione scrive, in transazione, attore autenticato, entita'
 ## Configurazione e comandi
 
 - Frontend: valorizzare in `src/index.html` (o nella variante di deployment) `editorial-api-base-url` con `/api/v1` e i meta tag `editorial-oidc-authority`, `editorial-oidc-client-id`, `editorial-oidc-api-scope`. Per provider come Auth0 che richiedono un'audience API nella richiesta di autorizzazione, valorizzare anche `editorial-oidc-api-audience`. Registrare `https://<dominio>/admin/callback` e `https://<dominio>/admin` come redirect URI del client OIDC.
-- Backend: copiare `.env.example` nell'ambiente del servizio e impostare `DATABASE_URL`, `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_URL`; `ASSET_STORAGE_DIR` deve puntare a storage privato persistente.
+- Vercel: `vercel.json` esegue `npm run build`, pubblica `dist/radici-san-giovanni-lipioni/browser` e instrada `/api/*` alla funzione Node `api/[...path].mjs`. Il runtime target è Node 22. Collegare lo store Blob privato al progetto per fornire `BLOB_READ_WRITE_TOKEN` allo SDK `@vercel/blob`; il token resta nel dashboard e non va copiato nel repository.
+- Backend Vercel: impostare come variabili segrete `DATABASE_URL` (stringa pooled Neon con TLS), `PGSSLMODE=require`, `PGPOOL_MAX=3`, `OIDC_ISSUER`, `OIDC_AUDIENCE` e `OIDC_JWKS_URL`. `ASSET_STORAGE_DIR` serve solo per `npm run api:start` in locale; Vercel usa lo store Blob privato. `EDITORIAL_CORS_ORIGINS` serve solo se il client è ospitato su un'origine diversa.
+- Frontend: `src/index.html` usa `/api/v1` sullo stesso dominio. I meta tag `editorial-oidc-authority`, `editorial-oidc-client-id`, `editorial-oidc-api-scope` e `editorial-oidc-api-audience` contengono solo configurazione pubblica del client SPA. Registrare il dominio Vercel definitivo in Auth0 per callback, logout e web origins.
 - Auth0: creare un'applicazione SPA e un'API con firma RS256; impostare authority all'issuer del tenant (con slash finale), client ID, audience all'identificativo dell'API e uno scope definito nell'API. Nel backend usare lo stesso issuer e audience e il JWKS URL `${issuer}.well-known/jwks.json`. L'API assegna i ruoli editoriali tramite il subject OIDC registrato in `editorial_users`, non tramite ruoli Auth0. Non inserire segreti nell'HTML: il client SPA usa Authorization Code + PKCE.
-- Eseguire `npm run api:migrate`; creare il primo account con `npm run api:bootstrap-admin` solo dopo aver impostato temporaneamente `BOOTSTRAP_ADMIN_*`; avviare con `npm run api:start`.
+- In locale, eseguire `npm run api:migrate`; creare il primo account con `npm run api:bootstrap-admin` solo dopo aver impostato temporaneamente `BOOTSTRAP_ADMIN_*`; avviare con `npm run api:start`. Sul database Neon remoto applicare la migrazione solo dopo aver verificato progetto e backup.
 - `npm run api:import:legacy` è non distruttivo e in dry-run per default. Prima di `--apply` su un DB reale verificare backup, ambiente e report.
 - `npm run test:api`, `npm test`, `npm run lint` e `npm run build` verificano API, frontend, lint e bundle. I test API usano PostgreSQL embedded PGlite; non equivalgono a una prova operativa su un server PostgreSQL remoto.
 
@@ -100,26 +102,39 @@ Completato nel repository:
 
 - [x] Configurazione runtime Auth0 nella SPA: authority, client ID, audience e scope.
 - [x] Fallback SSR verso i JSON per evitare richieste API interne durante il prerender.
-- [x] CORS backend per localhost e sito Render.
-- [x] Blueprint Render con servizio Node, database PostgreSQL e variabili OIDC.
+- [x] API serverless Vercel che riusa le route Express, mantenendo `backend/server.mjs` per lo sviluppo locale.
+- [x] Storage Vercel Blob privato con validazione/ricodifica esistente e lettura API mediata.
+- [x] Configurazione Vercel per build Angular, function API, health check e fallback delle route frontend.
+- [x] URL API same-origin `/api/v1`; rimosso l'endpoint Render dalla configurazione runtime.
 - [x] Test frontend: 45 superati.
-- [x] Test API e migrazioni: 18 superati.
+- [x] Test API e migrazioni: 20 superati.
+- [x] Lint frontend superato.
 - [x] Build Angular completata con 9 route prerenderate.
 
-Completato in Auth0:
+Provider personali creati:
 
-- [x] SPA `Radici San Giovanni Lipioni - Editorial Admin` creata.
-- [x] Callback/logout/web origins configurati per localhost e Render.
-- [x] API `Radici Editorial API` creata con audience `radici-editorial-api`.
-- [x] Permesso `editorial:access` creato con descrizione.
+- [x] Neon Free: progetto `radici-editorial` (`lucky-hall-98953634`), regione AWS Europe Central 1 (Francoforte). Il piano visualizzato include 1 GB per progetto, scale-to-zero e 10 branch; il database è vuoto e non ha ancora ricevuto migrazioni o import.
+- [x] Vercel Hobby: store Blob `radici-editorial-assets`, regione Francoforte, accesso **privato**. Allowance attuale visualizzata per Hobby: 1 GB, 10.000 operazioni semplici, 2.000 avanzate e 10 GB trasferimento Blob; monitorare i limiti prima del rollout.
+- [x] SDK Blob fissato a `2.4.0`: mantiene l'accesso privato richiesto e `npm audit --omit=dev` non segnala vulnerabilità nel grafo runtime.
+- [x] Vercel Hobby risulta già attivo nell'account personale. Nessuna risorsa Render nuova è stata creata.
+
+Completato in Auth0 (configurazione esistente):
+
+- [x] SPA `Radici San Giovanni Lipioni - Editorial Admin` e API `Radici Editorial API` con audience `radici-editorial-api`.
+- [x] Permesso `editorial:access` creato.
+- [x] Callback/logout/web origins configurati per localhost e Render; il dominio Vercel non è ancora noto.
 
 Ancora da completare manualmente nel provider o nel dashboard hosting:
 
-- [ ] Associare l'applicazione SPA all'API Auth0 e assegnare il permesso `editorial:access`.
-- [ ] Creare/attivare il database PostgreSQL e il servizio API tramite il Blueprint Render.
-- [ ] Eseguire `npm run api:migrate` sul database reale.
-- [ ] Importare i JSON con `npm run api:import:legacy -- --apply` dopo verifica del backup.
-- [ ] Creare il primo account admin con `BOOTSTRAP_ADMIN_SUBJECT`, email e nome tramite il subject OIDC reale.
-- [ ] Verificare il dominio reale del servizio API Render e aggiornare il meta tag se il nome differisce dal Blueprint.
-- [ ] Configurare storage persistente per immagini anziche' `/tmp/radici-assets`.
-- [ ] Provare login, callback, refresh token, CRUD, workflow, upload e logout in produzione.
+- [ ] Collegare il repository GitHub a un nuovo progetto Vercel; l'importazione non è ancora riuscita dalla schermata Vercel e va verificato l'accesso GitHub al repository.
+- [ ] Collegare `radici-editorial-assets` al progetto Vercel (abilita l'accesso OIDC dello SDK).
+- [ ] Impostare `DATABASE_URL` come variabile segreta Vercel usando la connessione pooled Neon; non copiarla nel repository o in chat.
+- [ ] Impostare le variabili Auth0 backend su Vercel; aggiungere il dominio Vercel a callback/logout/web origins Auth0 e associare la SPA all'API con permesso `editorial:access`.
+- [ ] Effettuare un deployment e verificare `/health/live`, route pubbliche, API e callback; aggiornare canonical/social URL al dominio definitivo.
+- [ ] Eseguire `npm run api:migrate` sul database reale solo dopo aver verificato database e backup.
+- [ ] Eseguire il dry-run dell'import legacy, controllare il report e solo poi importare in modo additivo con `--apply`; JSON originali e migrazioni non devono essere cancellati.
+- [ ] Creare il primo account admin con `BOOTSTRAP_ADMIN_SUBJECT`, email e nome tramite il subject OIDC reale; rimuovere le variabili di bootstrap dopo l'operazione.
+- [ ] Provare login, callback, refresh token, CRUD, workflow, upload privato, logout e fallback offline in produzione.
+- [ ] Definire backup/restoration del database e retention/monitoraggio dello storage prima di affidare contenuti reali alla console.
+
+Limiti e costi da tenere presenti: Neon Free è senza costo fino alle allowance del piano e va in scale-to-zero; Vercel Hobby e Blob hanno le allowance indicate sopra. Hobby è destinato a progetti personali/non commerciali; un eventuale uso commerciale o il superamento delle quote richiede di verificare le condizioni e i prezzi aggiornati. Le quote si applicano anche agli altri progetti dell'account; controllare dashboard e prezzi prima di superare i limiti. Nessuna credenziale è stata salvata nella documentazione.

@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { link, mkdir, rm, writeFile } from 'node:fs/promises';
+import { link, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileTypeFromBuffer } from 'file-type';
 import sharp from 'sharp';
@@ -22,52 +22,8 @@ export class FileAssetStorage {
   }
 
   async save(id, input) {
-    if (!isUuid(id)) throw new UploadValidationError('The upload intent id is invalid.');
-    if (!Buffer.isBuffer(input) || input.length === 0 || input.length > MAX_FILE_BYTES) {
-      throw new UploadValidationError('The image must be between 1 byte and 8 MB.');
-    }
-
-    const detected = await fileTypeFromBuffer(input);
-    const format = ALLOWED_TYPES.get(detected?.mime);
-    if (!format) {
-      throw new UploadValidationError('Only JPEG, PNG, and WebP images are accepted.');
-    }
-
-    let output;
-    let metadata;
-    try {
-      const image = sharp(input, { limitInputPixels: MAX_IMAGE_PIXELS, failOn: 'error' });
-      const dimensions = await image.metadata();
-      if (
-        !Number.isInteger(dimensions.width) ||
-        !Number.isInteger(dimensions.height) ||
-        dimensions.width < 1 ||
-        dimensions.height < 1 ||
-        dimensions.width * dimensions.height > MAX_IMAGE_PIXELS
-      ) {
-        throw new UploadValidationError('The image dimensions exceed the allowed limits.');
-      }
-      const encoded = await image.rotate().toFormat(format.encoder).toBuffer({
-        resolveWithObject: true,
-      });
-      output = encoded.data;
-      metadata = {
-        width: encoded.info.width,
-        height: encoded.info.height,
-        mimeType: detected.mime,
-      };
-    } catch (error) {
-      if (error instanceof UploadValidationError) throw error;
-      if (error instanceof Error && error.name === 'Error') {
-        throw new UploadValidationError('The image could not be decoded safely.');
-      }
-      throw error;
-    }
-    if (output.length > MAX_FILE_BYTES) {
-      throw new UploadValidationError('The processed image exceeds the 8 MB limit.');
-    }
-
-    const storageKey = `${id}.${format.extension}`;
+    const { output, mimeType, extension, metadata } = await normalizeImageUpload(id, input);
+    const storageKey = `${id}.${extension}`;
     const destination = join(this.directory, storageKey);
     const temporary = join(this.directory, `.${id}-${randomUUID()}.tmp`);
     await mkdir(dirname(destination), { recursive: true, mode: 0o700 });
@@ -89,7 +45,7 @@ export class FileAssetStorage {
 
     return {
       storageKey,
-      mimeType: detected.mime,
+      mimeType,
       byteSize: output.length,
       sha256: createHash('sha256').update(output).digest('hex'),
       metadata,
@@ -108,9 +64,67 @@ export class FileAssetStorage {
     return path;
   }
 
+  async read(storageKey) {
+    return readFile(this.resolve(storageKey));
+  }
+
   async remove(storageKey) {
     await rm(this.resolve(storageKey), { force: true });
   }
+}
+
+export async function normalizeImageUpload(id, input) {
+  if (!isUuid(id)) throw new UploadValidationError('The upload intent id is invalid.');
+  if (!Buffer.isBuffer(input) || input.length === 0 || input.length > MAX_FILE_BYTES) {
+    throw new UploadValidationError('The image must be between 1 byte and 8 MB.');
+  }
+
+  const detected = await fileTypeFromBuffer(input);
+  const format = ALLOWED_TYPES.get(detected?.mime);
+  if (!format) {
+    throw new UploadValidationError('Only JPEG, PNG, and WebP images are accepted.');
+  }
+
+  let output;
+  let metadata;
+  try {
+    const image = sharp(input, { limitInputPixels: MAX_IMAGE_PIXELS, failOn: 'error' });
+    const dimensions = await image.metadata();
+    if (
+      !Number.isInteger(dimensions.width) ||
+      !Number.isInteger(dimensions.height) ||
+      dimensions.width < 1 ||
+      dimensions.height < 1 ||
+      dimensions.width * dimensions.height > MAX_IMAGE_PIXELS
+    ) {
+      throw new UploadValidationError('The image dimensions exceed the allowed limits.');
+    }
+    const encoded = await image.rotate().toFormat(format.encoder).toBuffer({
+      resolveWithObject: true,
+    });
+    output = encoded.data;
+    metadata = {
+      width: encoded.info.width,
+      height: encoded.info.height,
+      mimeType: detected.mime,
+    };
+  } catch (error) {
+    if (error instanceof UploadValidationError) throw error;
+    if (error instanceof Error && error.name === 'Error') {
+      throw new UploadValidationError('The image could not be decoded safely.');
+    }
+    throw error;
+  }
+  if (output.length > MAX_FILE_BYTES) {
+    throw new UploadValidationError('The processed image exceeds the 8 MB limit.');
+  }
+
+  return {
+    output,
+    extension: format.extension,
+    mimeType: detected.mime,
+    metadata,
+  };
 }
 
 function isUuid(value) {

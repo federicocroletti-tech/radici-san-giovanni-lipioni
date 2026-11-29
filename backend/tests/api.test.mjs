@@ -7,6 +7,7 @@ import { createEditorialApp } from '../app.mjs';
 
 const issuer = 'https://identity.example.test/';
 const audience = 'radici-editorial-api';
+const publicAssetBytes = Buffer.from('normalized image bytes');
 const roles = new Map([
   ['editor-subject', 'editor'],
   ['reviewer-subject', 'reviewer'],
@@ -45,6 +46,11 @@ const repository = {
         version: 4,
       },
     ];
+  },
+  async getPublicAsset(id) {
+    return id === '00000000-0000-4000-8000-000000000001'
+      ? { mime_type: 'image/png', storage_key: 'editorial/asset.png' }
+      : null;
   },
   async listEditorial() {
     return [...records.values()];
@@ -116,7 +122,11 @@ before(async () => {
   });
 
   apiServer = createServer(
-    createEditorialApp({ repository, authenticate, assetStorage: { resolve: () => '' } }),
+    createEditorialApp({
+      repository,
+      authenticate,
+      assetStorage: { read: async () => publicAssetBytes },
+    }),
   );
   await new Promise((resolve) => apiServer.listen(0, '127.0.0.1', resolve));
   baseUrl = `http://127.0.0.1:${apiServer.address().port}`;
@@ -142,6 +152,16 @@ test('public collections keep the JSON-compatible shape without editorial metada
       name: { it: 'Luogo', en: 'Place', fr: 'Lieu' },
     },
   ]);
+});
+
+test('public assets are streamed through the selected storage adapter', async () => {
+  const response = await fetch(
+    `${baseUrl}/api/v1/public/assets/00000000-0000-4000-8000-000000000001`,
+  );
+
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('content-type'), 'image/png');
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), publicAssetBytes);
 });
 
 test('editorial routes reject anonymous and invalid bearer tokens', async () => {
