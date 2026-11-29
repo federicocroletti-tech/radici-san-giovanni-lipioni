@@ -197,7 +197,7 @@
     "title": "Privacy e Cookie",
     "intro": "Questa pagina descrive in modo semplice come funziona il progetto. Il testo deve essere validato da un consulente legale prima della pubblicazione definitiva.",
     "sections": [
-      "Titolare del trattamento: progetto culturale indipendente Radici di San Giovanni Lipioni. Contatto privacy e sede: Informazione da verificare.",
+      "Referente del progetto: Federico Croletti. Contatto per richieste privacy: federico.croletti@gmail.com. Il titolare del trattamento in senso giuridico e la sede devono essere confermati prima della pubblicazione definitiva.",
       "Radici di San Giovanni Lipioni è un progetto culturale indipendente e non rappresenta il Comune di San Giovanni Lipioni.",
       "La guida pubblica non richiede account e non gestisce pagamenti o upload. L'area redazionale /admin usa Auth0 per il login e sessionStorage per la sessione OIDC. La pagina Suggerimenti conserva una sola bozza in sessionStorage di questa scheda e non la invia a Radici; la bozza viene eliminata al termine della sessione della scheda.",
       "Se scegli di aprire e inviare il modulo esterno del Comune, il trattamento dei dati è disciplinato dall'informativa del Comune.",

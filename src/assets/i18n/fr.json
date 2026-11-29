@@ -197,7 +197,7 @@
     "title": "Confidentialité et cookies",
     "intro": "Cette page explique simplement le fonctionnement du projet. Le texte doit être validé par un conseiller juridique avant publication définitive.",
     "sections": [
-      "Responsable du traitement : projet culturel indépendant Radici di San Giovanni Lipioni. Contact confidentialité et siège : Information à vérifier.",
+      "Référent du projet : Federico Croletti. Contact pour les demandes de confidentialité : federico.croletti@gmail.com. Le responsable du traitement au sens juridique et le siège doivent être confirmés avant la publication définitive.",
       "Radici di San Giovanni Lipioni est un projet culturel indépendant et ne représente pas la Commune de San Giovanni Lipioni.",
       "Le guide public ne nécessite pas de compte et ne gère ni paiements ni téléversements. L’espace rédactionnel /admin utilise Auth0 pour la connexion et sessionStorage pour la session OIDC. La page Suggestions conserve un seul brouillon dans le sessionStorage de cet onglet et ne l’envoie pas à Radici ; le brouillon est supprimé à la fin de la session de l’onglet.",
       "Si tu choisis d’ouvrir et d’envoyer le formulaire externe de la Commune, son avis de confidentialité régit ce traitement des données.",

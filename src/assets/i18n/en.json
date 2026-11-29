@@ -197,7 +197,7 @@
     "title": "Privacy and Cookies",
     "intro": "This page explains simply how the project works. The text must be validated by a legal consultant before final publication.",
     "sections": [
-      "Data controller: independent cultural project Radici di San Giovanni Lipioni. Privacy contact and registered office: Information to verify.",
+      "Project contact: Federico Croletti. Privacy enquiries: federico.croletti@gmail.com. The legally responsible data controller and registered office must be confirmed before final publication.",
       "Radici di San Giovanni Lipioni is an independent cultural project and does not represent the Municipality of San Giovanni Lipioni.",
       "The public guide does not require accounts and does not handle payments or uploads. The editorial /admin area uses Auth0 for sign-in and sessionStorage for the OIDC session. The Suggestions page keeps one draft in this tab's sessionStorage and does not send it to Radici; the draft is cleared when the tab session ends.",
       "If you choose to open and submit the Municipality's external form, its privacy notice governs that data processing.",
