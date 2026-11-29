@@ -33,6 +33,20 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'admin',
+    loadComponent: () =>
+      import('./pages/editorial-admin/editorial-admin.page').then(
+        (component) => component.EditorialAdminPage,
+      ),
+  },
+  {
+    path: 'admin/callback',
+    loadComponent: () =>
+      import('./pages/editorial-admin/editorial-admin.page').then(
+        (component) => component.EditorialLoginCallbackPage,
+      ),
+  },
+  {
     path: 'privacy-cookie',
     loadComponent: () =>
       import('./pages/privacy-cookie/privacy-cookie.page').then(

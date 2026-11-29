@@ -8,6 +8,10 @@ import { PlacesService } from './places.service';
 import { SourcesService } from './sources.service';
 import { StoriesService } from './stories.service';
 import { TimelineService } from './timeline.service';
+import {
+  EDITORIAL_API_BASE_URL,
+  EditorialContentApiService,
+} from './editorial-content-api.service';
 
 function createHttpClient(): { get: ReturnType<typeof vi.fn> } {
   return {
@@ -35,7 +39,13 @@ function expectCachedRequest(
 describe('content data services', () => {
   it('loads places and categories once for later subscribers', () => {
     const http = createHttpClient();
-    const injector = Injector.create({ providers: [{ provide: HttpClient, useValue: http }] });
+    const injector = Injector.create({
+      providers: [
+        { provide: HttpClient, useValue: http },
+        { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        EditorialContentApiService,
+      ],
+    });
     const service = runInInjectionContext(injector, () => new PlacesService());
 
     expectCachedRequest(() => service.getPlaces(), http, 'assets/data/places.json', 2);
@@ -45,7 +55,13 @@ describe('content data services', () => {
 
   it('shares the itinerary request', () => {
     const http = createHttpClient();
-    const injector = Injector.create({ providers: [{ provide: HttpClient, useValue: http }] });
+    const injector = Injector.create({
+      providers: [
+        { provide: HttpClient, useValue: http },
+        { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        EditorialContentApiService,
+      ],
+    });
     const service = runInInjectionContext(injector, () => new ItinerariesService());
 
     expectCachedRequest(() => service.getItineraries(), http, 'assets/data/itineraries.json');
@@ -53,7 +69,13 @@ describe('content data services', () => {
 
   it('shares the story request', () => {
     const http = createHttpClient();
-    const injector = Injector.create({ providers: [{ provide: HttpClient, useValue: http }] });
+    const injector = Injector.create({
+      providers: [
+        { provide: HttpClient, useValue: http },
+        { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        EditorialContentApiService,
+      ],
+    });
     const service = runInInjectionContext(injector, () => new StoriesService());
 
     expectCachedRequest(() => service.getStories(), http, 'assets/data/stories.json');
@@ -61,7 +83,13 @@ describe('content data services', () => {
 
   it('shares the timeline request', () => {
     const http = createHttpClient();
-    const injector = Injector.create({ providers: [{ provide: HttpClient, useValue: http }] });
+    const injector = Injector.create({
+      providers: [
+        { provide: HttpClient, useValue: http },
+        { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        EditorialContentApiService,
+      ],
+    });
     const service = runInInjectionContext(injector, () => new TimelineService());
 
     expectCachedRequest(() => service.getEvents(), http, 'assets/data/timeline.json');
@@ -69,7 +97,13 @@ describe('content data services', () => {
 
   it('shares the source registry request', () => {
     const http = createHttpClient();
-    const injector = Injector.create({ providers: [{ provide: HttpClient, useValue: http }] });
+    const injector = Injector.create({
+      providers: [
+        { provide: HttpClient, useValue: http },
+        { provide: EDITORIAL_API_BASE_URL, useValue: null },
+        EditorialContentApiService,
+      ],
+    });
     const service = runInInjectionContext(injector, () => new SourcesService());
 
     expectCachedRequest(() => service.getSources(), http, 'assets/data/sources.json');

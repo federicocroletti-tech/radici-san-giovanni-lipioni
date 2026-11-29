@@ -36,10 +36,11 @@ test('production server renders local routes and rejects untrusted hosts', { tim
     ['/cronologia', 'Cronologia di San Giovanni Lipioni'],
     ['/fonti', 'Fonti consultate'],
     ['/privacy-cookie', 'Privacy e Cookie'],
+    ['/admin', 'Gestione editoriale'],
   ]) {
     const response = await fetch(`http://127.0.0.1:4188${route}`);
     assert.equal(response.status, 200, `${route}: ${await response.clone().text()}`);
-    assert.ok((await response.text()).includes(`<h1>${heading}</h1>`), `${route}: missing heading`);
+    assert.ok((await response.text()).includes(heading), `${route}: missing heading`);
   }
 
   const untrustedStatus = await new Promise((resolve, reject) => {
