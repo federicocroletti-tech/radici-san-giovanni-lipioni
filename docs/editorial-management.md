@@ -126,20 +126,24 @@ Completato in Auth0 (configurazione esistente):
 
 Stato del deployment personale (verificato il 2026-11-29):
 
-- [x] Progetto Vercel collegato al repository; deployment Production del commit `59051b5` (`Hw5hr4uC4j6wP9eG8sgEPViA9Qpd`) in stato Ready.
+- [x] Progetto Vercel collegato al repository; deployment Production corrente `FqvZTWqq4Q2cYf6KF5nvQHm43f3a` in stato Ready sul branch `main`, commit `59051b5`.
 - [x] Store Blob privato `radici-editorial-assets` collegato al progetto.
 - [x] Variabili PostgreSQL e OIDC impostate in Vercel; non conservarne i valori in repository o documentazione.
 - [x] Dominio Vercel configurato in Auth0 e permesso `editorial:access` assegnato alla SPA.
 - [x] Corretto il routing Vercel sostituendo la route dinamica con `api/index.mjs` e rewrite esplicite dei percorsi annidati.
 - [x] Verificati in produzione `/api/health/live` e `/health/live` (200) e `/api/v1/editorial/me` senza token (401 atteso); anche l'alias di produzione risponde correttamente.
 - [x] Schema additivo `001_editorial_schema.sql` applicato a Neon `production`; `schema_migrations` conferma la migrazione.
-- [x] Import legacy additivo verificato: 27 contenuti, 27 documenti, 69 traduzioni, 49 relazioni e 27 eventi audit; tutte le schede restano in `draft`.
+- [x] Import legacy additivo verificato: 27 contenuti, 27 documenti, 69 traduzioni, 49 relazioni e 27 eventi audit; tutte le schede importate restano in `draft`.
 - [x] Corretto `DATABASE_URL` in Vercel per Production e Preview usando la stringa pooled TLS generata da Neon per il branch `production`, database `neondb` e ruolo `neondb_owner`. Il valore è stato inserito solo nel campo segreto della dashboard.
-- [ ] Ridistribuire Production dal commit `59051b5`: Vercel ha richiesto una verifica d'identità via codice inviato all'email dell'account; il redeploy è in attesa di tale verifica e non è ancora iniziato.
-- [ ] Dopo il redeploy, verificare gli endpoint pubblici (attesi `200` con array vuoti finché tutti i contenuti restano in bozza) e `/api/v1/editorial/me` (atteso `401` senza token).
-- [ ] Completare il login/callback OIDC e il collaudo di CRUD, workflow, upload privato, logout e fallback offline.
-- [ ] Creare il primo account admin con `BOOTSTRAP_ADMIN_SUBJECT`, email e nome tramite il subject OIDC reale; rimuovere le variabili di bootstrap dopo l'operazione.
-- [ ] Provare login, callback, refresh token, CRUD, workflow, upload privato, logout e fallback offline in produzione.
+- [x] Ridistribuita Production dal commit `59051b5`; deployment corrente `FqvZTWqq4Q2cYf6KF5nvQHm43f3a` risulta Ready e Current.
+- [x] Verificati via HTTP dopo il redeploy `/api/health/live` (200), tutte le collezioni pubbliche (200, array vuoti) e `/api/v1/editorial/me` senza token (401). I contenuti esistenti sono draft; nessun contenuto è stato pubblicato.
+- [x] Nei runtime log del deployment corrente non compare `ENOTFOUND base`; compare un warning informativo di `pg-connection-string` sulla futura semantica di `sslmode=require`, senza errori di connessione.
+- [x] Login e callback OIDC completati; creato il primo admin usando il subject della sessione OIDC autenticata. Il subject e i dati personali non sono riportati qui.
+- [x] Collaudati CRUD e workflow su una scheda tecnica temporanea: creazione, aggiornamento versione, passaggio `draft -> review`, ripristino e archiviazione. La promozione `review -> approved` è stata rifiutata con 422 perché la scheda non soddisfa i requisiti reali di prontezza editoriale; la scheda di prova è rimasta archiviata.
+- [x] Collaudato upload su Blob privato con fixture PNG generata in memoria e registrazione dei diritti; la lettura anonima dell'asset non pubblicato restituisce 404. La scheda e l'asset di test restano archiviati/privati.
+- [x] Logout verificato. Il fallback ai JSON è stato verificato in produzione rendendo l'API irraggiungibile nel client: la pagina Esplora ha caricato i 15 luoghi locali.
+- [ ] Verificare il fallback con una disconnessione di rete reale: l'emulazione offline di Chrome non ha impostato `navigator.onLine=false`, quindi il test eseguito copre l'API non disponibile ma non una perdita completa di connettività.
+- [ ] Completare i test di refresh token e le transizioni di approvazione con dati che soddisfino i requisiti editoriali reali; non pubblicare contenuti durante questi collaudi.
 - [ ] Definire backup/restoration del database e retention/monitoraggio dello storage prima di affidare contenuti reali alla console.
 
 Il middleware di rate limiting configura un hop proxy (`trust proxy: 1`) per interpretare correttamente gli header inoltrati da Vercel e non registrare errori di validazione Express in produzione.
