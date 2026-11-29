@@ -20,7 +20,7 @@ async function expectPdfDownload(
   expect(file.toString('latin1')).toContain(expectedContent);
 }
 
-test('exports story, itinerary and map place as downloadable PDFs', async ({ page }) => {
+test('exports story, itinerary and map place as downloadable PDFs @critical-flow:pdf-export', async ({ page }) => {
   await page.goto('/racconti');
   await expectPdfDownload(
     page,

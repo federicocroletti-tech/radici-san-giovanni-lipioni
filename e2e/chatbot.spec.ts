@@ -86,7 +86,7 @@ test('translated chatbot prompts fit a narrow mobile panel', async ({ page }) =>
     .toBe(true);
 });
 
-test('place answers show registered supporting sources and conflicting claims', async ({ page }) => {
+test('place answers show registered supporting sources and conflicting claims @critical-flow:chatbot-sources', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Rifiuta opzionali' }).click();
   await page.locator('.chat-fab').click();

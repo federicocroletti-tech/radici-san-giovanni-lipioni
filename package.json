@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "node ./node_modules/vitest/vitest.mjs run src/app/app.spec.ts src/app/core/services/chatbot.service.spec.ts src/app/core/services/audio-guide.service.spec.ts src/app/core/services/offline-content.service.spec.ts --environment jsdom --globals --pool vmThreads --maxWorkers=1 --no-isolate",
+    "test": "node ./node_modules/vitest/vitest.mjs run src --environment jsdom --globals --pool vmThreads --maxWorkers=1 --no-isolate",
     "test:place-coordinates": "node --test scripts/validate-place-coordinates.test.mjs",
     "validate:place-coordinates": "node scripts/validate-place-coordinates.mjs",
     "test:place-data": "node --test scripts/validate-place-data.test.mjs",
@@ -31,7 +31,9 @@
     "serve:ssr:radici-san-giovanni-lipioni": "node dist/radici-san-giovanni-lipioni/server/server.mjs",
     "lint": "ng lint",
     "test:production": "node --test scripts/production-server.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "npm run build && npm run test:e2e:built",
+    "test:e2e:built": "playwright test && node scripts/check-critical-e2e-coverage.mjs",
+    "quality:ci": "npm run lint && npm run validate:places && npm run test:place-validation && npm test && npm audit && npm run build && npm run test:e2e:built && npm run test:production"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
@@ -70,6 +72,7 @@
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.73.0",
-    "vitest": "4.1.12"
+    "vitest": "4.1.12",
+    "web-vitals": "^5.1.0"
   }
 }

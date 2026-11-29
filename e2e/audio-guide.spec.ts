@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('story, itinerary and map cards expose localized audio controls', async ({ page }) => {
+test('story, itinerary and map cards expose localized audio controls @critical-flow:audio-guide', async ({ page }) => {
   await page.addInitScript(() => {
     class MockSpeechSynthesisUtterance {
       lang = '';

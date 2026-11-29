@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('downloaded place content and images remain available offline', async ({ page, context }) => {
+test('downloaded place content and images remain available offline @critical-flow:offline-download', async ({ page, context }) => {
   test.setTimeout(60_000);
   await page.goto('/racconti');
   const story = page.locator('.story-card').first();

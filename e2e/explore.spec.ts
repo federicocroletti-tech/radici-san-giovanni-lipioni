@@ -92,7 +92,7 @@ test('explore controls stay within their panel without overlaps at every breakpo
   }
 });
 
-test('mobile explore filters, deep links, and remembers favorites', async ({ page }) => {
+test('mobile explore filters, deep links, and remembers favorites @critical-flow:explore-discovery', async ({ page }) => {
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/esplora');

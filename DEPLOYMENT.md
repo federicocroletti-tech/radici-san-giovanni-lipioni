@@ -6,11 +6,11 @@ Questa app e una Angular static site senza backend.
 
 - **Service type:** Static Site
 - **Root directory:** lascia vuoto se il repository contiene solo questo progetto; altrimenti usa `radici-san-giovanni-lipioni`
-- **Build command:** `npm ci && npm run validate:places && npm run validate:publication-ready && npm run test:place-validation && npm test && npm run build`
+- **Build command:** `npm ci && npm run validate:publication-ready && npx playwright install chromium && npm run quality:ci`
 - **Publish directory:** `dist/radici-san-giovanni-lipioni/browser`
 - **Branch:** `main`
 
-Le pull request vengono verificate dal workflow GitHub Actions `Quality checks`, che include anche lint, audit e test browser sulla build di produzione. Prima di unire su `main`, attendere che il workflow sia completato con successo. Se il deploy automatico Render e abilitato, l'aggiornamento di `main` lo attiva; controllare anche lo stato del deploy su Render.
+Le pull request vengono verificate dal workflow GitHub Actions `Quality checks`, che richiama il comando unico `npm run quality:ci` dopo un'installazione pulita e installa Chromium per Playwright. Prima di unire su `main`, attendere il verdict positivo del workflow. Se il deploy automatico Render e abilitato, l'aggiornamento di `main` lo attiva; controllare anche lo stato del deploy su Render.
 
 ## Rewrite SPA
 
@@ -30,19 +30,14 @@ La prima versione non richiede segreti o API key. Usa `.env.example` solo come p
 
 ```bash
 npm ci
-npm run validate:places
 npm run validate:publication-ready
-npm run test:place-validation
-npm test
-npm run lint
-npm audit
-npm run build
 npx playwright install chromium
-npm run test:e2e
-npm run test:production
+npm run quality:ci
 ```
 
 `validate:publication-ready` e un blocco obbligatorio, non un controllo da saltare per far riuscire il deploy. Al 28 novembre 2026 il gate fallisce per coordinate e schede non verificate, itinerari non rilevati, racconti dimostrativi e immagini senza documentazione completa dei diritti. La build locale puo essere usata per QA, ma non autorizza la pubblicazione. Vedi [l'audit editoriale e la checklist di approvazione](./docs/audit-pubblicazione.md).
+
+La pipeline applica budget di bundle all'insieme iniziale e a ciascun chunk JavaScript, verifica i sei percorsi utente critici marcati nei test Playwright e salva report HTML/JSON, screenshot, trace e video in caso di errore. Le metriche CLS, INP, LCP e TTFB e gli errori applicativi sono esposti come eventi locali; per inviarli a un servizio di monitoraggio occorre configurare un trasporto conforme al consenso e alla policy privacy del sito.
 
 Il sito Render usa solo i file statici. Per l'avvio opzionale del server Node (`npm run serve:ssr:radici-san-giovanni-lipioni`), gli host locali sono consentiti. Su un dominio pubblico, configurare `NG_ALLOWED_HOSTS` con l'elenco dei soli nomi host autorizzati separati da virgole, senza schema o porta; non usare un wildcard.
 

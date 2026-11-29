@@ -47,6 +47,7 @@ Il progetto usa file JSON locali e testi UI da file i18n. I marker principali so
 - SEO base per pagina, canonical e JSON-LD minimale
 - Cookie banner granulare con analytics/marketing disattivati di default
 - `AnalyticsService` mock senza script terzi caricati
+- Errori globali Angular/browser e Core Web Vitals CLS, INP, LCP e TTFB raccolti da `ApplicationMonitoringService`; gli eventi `radici:application-error` e `radici:web-vital` sono disponibili localmente come punto d'integrazione. Non vengono inviati dati a terze parti senza configurare un trasporto e il consenso richiesto.
 - PWA con shell, dati, traduzioni e immagini gia consultate disponibili offline
 - Pacchetti offline scaricabili per singolo luogo, racconto o itinerario, con aggiornamento, rimozione e indicazione di dimensione/data
 - Le tile OpenStreetMap restano online e non vengono memorizzate offline
@@ -95,21 +96,22 @@ Output: `dist/radici-san-giovanni-lipioni/browser`.
 ## Controlli di qualita
 
 ```bash
-npm test
-npm run lint
-npm run test:e2e
-npm run test:production
+npm ci
+npx playwright install chromium
+npm run quality:ci
 ```
 
-I test browser usano Playwright. Al primo avvio, installa Chromium con `npx playwright install chromium`.
+`quality:ci` esegue lint, validazione e test dei dati, unit test Vitest, audit delle dipendenze, build, Playwright e smoke test del server di produzione. GitHub Actions esegue lo stesso comando dopo l'installazione pulita `npm ci`. I sei percorsi Playwright essenziali (Esplora, progressi itinerario, download offline, PDF, fonti chatbot e audio-guida) sono una soglia obbligatoria: ciascuno deve avere un test marcato `@critical-flow:<id>`.
 
-Il workflow GitHub Actions `Quality checks` esegue installazione pulita, lint, validazione e test dei dati, test unitari, audit delle dipendenze, test browser e controlli del server sulla build di produzione per ogni pull request e aggiornamento di `main`. I test browser avviano un server dedicato sulla porta 4000; `test:production` richiede una build gia generata e verifica le route di produzione e il rifiuto di host non autorizzati sulla porta 4188. Queste porte devono essere libere. In caso di errore, le tracce browser sono disponibili negli artefatti del workflow per 7 giorni.
+I test browser avviano un server statico sulla porta 4000; `test:production` verifica le route SSR e il rifiuto di host non autorizzati sulla porta 4188. Queste porte devono essere libere. Playwright conserva trace, screenshot e video in caso di errore e genera un report HTML/JSON; il workflow carica report e risultati come artefatti per 7 giorni quando un controllo fallisce.
 
-La regressione responsive verifica anche che i controlli di Esplora non si sovrappongano o escano dal pannello a 320, 390, 768, 1024, 1280 e 1440 pixel, in italiano, inglese e francese. Screenshot e tracce vengono salvati in caso di errore.
+La build applica budget Angular all'insieme iniziale (avviso 425 kB, errore 550 kB), a ogni chunk JavaScript (avviso 450 kB, errore 550 kB) e agli stili dei componenti. L'allowlist CommonJS in `angular.json` e limitata a Leaflet e alle dipendenze PDF note (`canvg`, `core-js`, `html2canvas`, `raf`, `rgbcolor`); nuove dipendenze CommonJS richiedono una valutazione esplicita, non un'allowlist generica. La regressione responsive verifica anche che i controlli di Esplora non si sovrappongano o escano dal pannello a 320, 390, 768, 1024, 1280 e 1440 pixel, in italiano, inglese e francese.
 
 ## Uso offline
 
-In produzione il service worker rende disponibili offline l'applicazione, i dati JSON e le traduzioni. Dalle schede di luoghi, racconti e itinerari e possibile scaricare un pacchetto localizzato con il testo e le immagini collegate; i pacchetti sono conservati nel Cache Storage del browser, aggiornabili e rimovibili. Il browser deve supportare Cache Storage e avere spazio disponibile. Le tile della mappa sono fornite da OpenStreetMap e restano online: non vengono precacheate o memorizzate, quindi la mappa cartografica richiede una connessione anche quando i contenuti scaricati restano consultabili.
+In produzione il service worker Angular precachea shell applicativa, dati JSON e traduzioni; le immagini generali vengono scaricate su richiesta e poi riutilizzate dalla cache. Dalle schede di luoghi, racconti e itinerari e possibile scaricare un pacchetto localizzato con testo e immagini collegate: i pacchetti sono conservati in Cache Storage, aggiornabili e rimovibili. Il browser deve supportare Cache Storage e avere spazio disponibile. Le tile OpenStreetMap restano online e non vengono precacheate: la cartografia richiede rete anche quando i contenuti salvati restano consultabili.
+
+Gli asset versionati vengono attivati in modo atomico dal service worker: una nuova versione viene scaricata quando il dispositivo torna online e applicata dopo il successivo caricamento/riapertura, evitando di mescolare file di versioni diverse. Le schede gia scaricate restano disponibili offline; per ricevere modifiche ai contenuti o all'app serve una connessione durante il controllo/aggiornamento. Il manifest `ngsw.json` e gli hash degli asset sono verificati in distribuzione; configurare la CDN con `no-transform` per evitare trasformazioni che invalidino la cache.
 
 ## Esportazione
 

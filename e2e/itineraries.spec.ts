@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('itinerary stops update progress and remain visited after reload', async ({ page }) => {
+test('itinerary stops update progress and remain visited after reload @critical-flow:itinerary-progress', async ({ page }) => {
   await page.goto('/itinerari');
 
   const itinerary = page.locator('.itinerary-card').first();
