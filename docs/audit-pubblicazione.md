@@ -120,9 +120,19 @@ Il nuovo comando `npm run validate:publication-ready` controlla queste condizion
 
 ## 5. Checklist privacy, cookie, dati personali e consenso
 
+### Verifica tecnica del codice — 29 novembre 2026
+
+Questa ricognizione descrive il comportamento implementato nel repository; non è un audit legale né una cattura completa del traffico in produzione.
+
+- La guida pubblica non richiede un account. L'area redazionale `/admin` usa OIDC configurato con Auth0 e conserva lo stato della sessione in `sessionStorage`.
+- Il codice client non integra attualmente un provider di analytics o marketing: `AnalyticsService` registra soltanto uno stato in memoria. Le preferenze di consenso possono essere salvate, ma non attivano un servizio di tracciamento.
+- Chi apre le mappe invia richieste ai server tile di OpenStreetMap. I collegamenti a Google Maps/OpenStreetMap e al modulo del Comune sono azioni esterne dell'utente; la richiesta di geolocalizzazione avviene solo dopo l'azione esplicita nella pagina Esplora e la posizione non viene salvata dall'app.
+- `localStorage` conserva lingua (`radici-language`), preferenze privacy (`radici-cookie-consent`), preferiti e luoghi visitati (`radici-favorite-places`, `radici-visited-places`) e indice dei contenuti offline (`radici-offline-packages-v1`). Cache Storage contiene pacchetti offline e risorse della PWA. `sessionStorage` conserva la bozza suggerimenti (`radici-visitor-suggestion-draft-v1`) e la sessione OIDC.
+- Il frontend dichiara l'API editoriale sul percorso `/api/v1`; l'hosting e l'eventuale inoltro a Render, i log, la retention, i responsabili del trattamento e la configurazione reale di Auth0/CDN non sono verificabili dal solo codice client.
+
 - [ ] Identificare titolare del trattamento, finalita, basi giuridiche, contatto privacy, sede, conservazione, diritti e procedura per richieste; il testo attuale ha titolare/contatto/sede da verificare e dichiara di essere un modello da validare legalmente.
 - [ ] Far verificare l'informativa e il banner da un professionista privacy rispetto al sito effettivamente distribuito, inclusi Render, log server, CDN, hosting, Leaflet/OpenStreetMap, eventuali link Google Maps e strumenti di telemetria.
-- [ ] Inventariare cookie, localStorage, service worker/Cache Storage, analytics/marketing e richieste di terze parti per sito e app mobile. Le traduzioni dichiarano analytics mock, categorie opzionali disattivate e tile OSM esterne: verificare tali affermazioni sull'output di produzione.
+- [ ] Inventariare cookie, localStorage, service worker/Cache Storage, analytics/marketing e richieste di terze parti per sito e app mobile. La ricognizione del codice conferma analytics mock e tile OSM esterne; resta da verificare il traffico effettivo in produzione, inclusi app mobile, hosting, Auth0 e CDN.
 - [ ] Verificare che il consenso sia granulare, libero, informato, revocabile e registrato solo quanto necessario; nessuna categoria non necessaria prima della scelta. Verificare durata, reset, rifiuto, accessibilita del banner e comportamento senza JavaScript/rete.
 - [ ] Controllare il contatto email personale riportato in `PUBLISHING_DATA.md`: confermare che sia intenzionalmente pubblico e predisporre, se opportuno, un recapito di progetto. Non copiare indirizzi personali nel frontend senza decisione esplicita.
 - [ ] Esaminare nomi, contatti, documenti d'archivio, genealogie e immagini in tutti gli asset, PDF e contenuti offline. La cartella `docs/.../privato/` dichiara l'assenza di file in questa fase: mantenerla fuori da bundle e pubblicazione.

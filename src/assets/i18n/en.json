@@ -199,13 +199,13 @@
     "sections": [
       "Data controller: independent cultural project Radici di San Giovanni Lipioni. Privacy contact and registered office: Information to verify.",
       "Radici di San Giovanni Lipioni is an independent cultural project and does not represent the Municipality of San Giovanni Lipioni.",
-      "The demo has no accounts, payments or uploads. The Suggestions page keeps one draft in this tab's sessionStorage and does not send it to Radici; the draft is cleared when the tab session ends.",
+      "The public guide does not require accounts and does not handle payments or uploads. The editorial /admin area uses Auth0 for sign-in and sessionStorage for the OIDC session. The Suggestions page keeps one draft in this tab's sessionStorage and does not send it to Radici; the draft is cleared when the tab session ends.",
       "If you choose to open and submit the Municipality's external form, its privacy notice governs that data processing.",
       "localStorage is used for selected language, cookie preferences and non-sensitive UI state.",
       "Cookie preferences are stored in localStorage and can be reset by the user from the privacy page or footer.",
-      "AnalyticsService is mock: no real analytics script is loaded before explicit consent.",
-      "Necessary cookies are always active; analytics, marketing and preferences are disabled by default and editable by the user.",
-      "The map uses OpenStreetMap tiles loaded from external servers. The Google Maps button opens a new tab only after an explicit user action.",
+      "AnalyticsService is a mock: this prototype does not integrate a real analytics or marketing service. Those preferences only store the user's choice and do not activate tracking.",
+      "Guide preferences are stored in localStorage. OpenStreetMap loads map tiles from its servers when a map is opened; local consent preferences do not block these external requests.",
+      "The Google Maps link opens a new tab only after an explicit user action.",
       "Instagram is not embedded in the site: social content remains separate editorial material.",
       "Main geographic markers come from public OpenStreetMap sources; stories, editorial text, images and accessibility must be verified before real publication.",
       "Favorites and visited places are stored only in this device's localStorage. Location is requested only after an explicit action and is not stored. Map tiles come from OpenStreetMap and are not available offline."

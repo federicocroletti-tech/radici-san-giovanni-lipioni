@@ -199,13 +199,13 @@
     "sections": [
       "Responsable du traitement : projet culturel indépendant Radici di San Giovanni Lipioni. Contact confidentialité et siège : Information à vérifier.",
       "Radici di San Giovanni Lipioni est un projet culturel indépendant et ne représente pas la Commune de San Giovanni Lipioni.",
-      "La démo ne prévoit ni comptes, ni paiements, ni téléversements. La page Suggestions conserve un seul brouillon dans le sessionStorage de cet onglet et ne l’envoie pas à Radici ; le brouillon est supprimé à la fin de la session de l’onglet.",
+      "Le guide public ne nécessite pas de compte et ne gère ni paiements ni téléversements. L’espace rédactionnel /admin utilise Auth0 pour la connexion et sessionStorage pour la session OIDC. La page Suggestions conserve un seul brouillon dans le sessionStorage de cet onglet et ne l’envoie pas à Radici ; le brouillon est supprimé à la fin de la session de l’onglet.",
       "Si tu choisis d’ouvrir et d’envoyer le formulaire externe de la Commune, son avis de confidentialité régit ce traitement des données.",
       "Le localStorage est utilisé pour la langue sélectionnée, les préférences cookies et l’état d’interface non sensible.",
       "Les préférences cookies sont conservées dans localStorage et peuvent être réinitialisées depuis la page confidentialité ou le footer.",
-      "AnalyticsService est fictif : aucun script d’analyse réel n’est chargé avant consentement explicite.",
-      "Les cookies nécessaires sont toujours actifs ; analytics, marketing et préférences sont désactivés par défaut et modifiables par l’utilisateur.",
-      "La carte utilise des tuiles OpenStreetMap chargées depuis des serveurs externes. Le bouton Google Maps ouvre un nouvel onglet uniquement après action explicite de l’utilisateur.",
+      "AnalyticsService est une maquette : ce prototype n’intègre aucun service réel d’analyse ou de marketing. Ces préférences enregistrent uniquement le choix de l’utilisateur et n’activent aucun suivi.",
+      "Les préférences du guide sont enregistrées dans localStorage. OpenStreetMap charge les tuiles depuis ses serveurs lorsqu’une carte est ouverte ; les préférences locales ne bloquent pas ces requêtes externes.",
+      "Le lien Google Maps ouvre un nouvel onglet uniquement après une action explicite de l’utilisateur.",
       "Instagram n’est pas intégré dans le site : les contenus sociaux restent des supports éditoriaux séparés.",
       "Les principaux marqueurs géographiques proviennent de sources publiques OpenStreetMap ; les récits, textes éditoriaux, images et informations d’accessibilité doivent être vérifiés avant publication réelle.",
       "Les favoris et lieux visités sont conservés uniquement dans le localStorage de cet appareil. La position n’est demandée qu’après une action explicite et n’est pas enregistrée. Les tuiles de carte viennent d’OpenStreetMap et ne sont pas disponibles hors ligne."

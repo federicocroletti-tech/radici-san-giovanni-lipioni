@@ -199,13 +199,13 @@
     "sections": [
       "Titolare del trattamento: progetto culturale indipendente Radici di San Giovanni Lipioni. Contatto privacy e sede: Informazione da verificare.",
       "Radici di San Giovanni Lipioni è un progetto culturale indipendente e non rappresenta il Comune di San Giovanni Lipioni.",
-      "La demo non prevede account, pagamenti o upload. La pagina Suggerimenti conserva una sola bozza in sessionStorage della scheda e non la invia a Radici; la bozza viene eliminata al termine della sessione della scheda.",
+      "La guida pubblica non richiede account e non gestisce pagamenti o upload. L'area redazionale /admin usa Auth0 per il login e sessionStorage per la sessione OIDC. La pagina Suggerimenti conserva una sola bozza in sessionStorage di questa scheda e non la invia a Radici; la bozza viene eliminata al termine della sessione della scheda.",
       "Se scegli di aprire e inviare il modulo esterno del Comune, il trattamento dei dati è disciplinato dall'informativa del Comune.",
       "Il localStorage viene usato per lingua selezionata, preferenze cookie e stato UI non sensibile.",
       "Le preferenze cookie sono conservate in localStorage e possono essere reimpostate dall'utente dalla pagina privacy o dal footer.",
-      "AnalyticsService e mock: nessuno script analytics reale viene caricato prima del consenso esplicito.",
-      "Cookie necessari sempre attivi; analytics, marketing e preferenze sono disattivati di default e modificabili dall'utente.",
-      "La mappa usa tile OpenStreetMap caricati da server esterni. Il pulsante Google Maps apre una nuova scheda solo su azione esplicita dell'utente.",
+      "AnalyticsService è un mock: in questo prototipo non è integrato alcun servizio reale di analytics o marketing. Le relative preferenze salvano solo la scelta dell'utente e non attivano tracciamento.",
+      "Le preferenze della guida sono conservate nel localStorage. OpenStreetMap carica le tile dai propri server quando viene aperta una mappa; il consenso locale non blocca queste richieste esterne.",
+      "Il collegamento a Google Maps apre una nuova scheda solo dopo un'azione esplicita dell'utente.",
       "Instagram non viene incorporato nel sito: eventuali contenuti social restano materiali editoriali separati.",
       "I marker geografici principali derivano da fonti pubbliche OpenStreetMap; racconti, testi editoriali, immagini e accessibilita devono essere verificati prima della pubblicazione reale.",
       "Preferiti e luoghi visitati vengono salvati solo nel localStorage del dispositivo. La posizione viene richiesta solo su azione esplicita e non viene memorizzata. Le tile della mappa arrivano da OpenStreetMap e non sono disponibili offline."
