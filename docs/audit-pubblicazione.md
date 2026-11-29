@@ -184,3 +184,10 @@ Esecuzione sul worktree del 28 novembre 2026:
 | Runtime validation standalone | PASS | 12/12 asserzioni: installazione simulata, lint, validatori, unit test, audit dipendenze, build, E2E, server e probe HTTP. |
 
 Il passaggio di build e test certifica soltanto il funzionamento tecnico. Il rilascio resta **bloccato** dal gate e dalle verifiche umane elencate sopra.
+
+### Aggiornamento verifiche — 29 novembre 2026
+
+- `npm run quality:ci` superato sul commit `bdd88d4`: lint, validatori, 50 test unitari, `npm audit` senza vulnerabilità, build con 10 route, 25 test Playwright (6/6 flussi critici) e 1 test di produzione.
+- Dopo gli aggiornamenti di fonti e privacy su `main`, `npm test` (50 test), lint, `npm run validate:places` e build sono stati rieseguiti e superati.
+- `npm run validate:publication-ready` continua a fallire con 86 rilievi; è il comportamento previsto dal gate, non un errore dei test di prototipo.
+- Il commit `bdd88d4` è stato verificato byte-per-byte sul bundle JavaScript live. Dopo i successivi push, `sources.json` live è rimasto alla versione precedente (`consultedAt: 2026-11-12`); i commit `932b2da` e `f54b31d` sono su `main`, ma non risultano distribuiti perché il gate Render blocca la pubblicazione.
