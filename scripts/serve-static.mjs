@@ -27,6 +27,11 @@ createServer((request, response) => {
     return;
   }
 
+  if (pathname.startsWith('/api/v1/')) {
+    response.writeHead(404).end();
+    return;
+  }
+
   let file = resolve(root, `.${pathname}`);
   if (file !== root && !file.startsWith(`${root}${sep}`)) {
     response.writeHead(403).end();

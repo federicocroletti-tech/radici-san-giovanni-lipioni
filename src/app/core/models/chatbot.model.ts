@@ -1,5 +1,13 @@
 import { LocalizedText } from './localized-text.model';
 
+export type ChatbotEvidenceStatus =
+  | 'verified'
+  | 'attributed'
+  | 'demo'
+  | 'practical-unverified'
+  | 'unknown'
+  | 'out-of-domain';
+
 export interface ChatbotCitation {
   id: string;
   title: string;
@@ -18,6 +26,7 @@ export interface ChatbotKnowledgeEntry {
   relatedPlaceId?: string;
   relatedItineraryId?: string;
   source: string;
+  contentClass?: 'approved' | 'demo';
 }
 
 export interface ChatbotKnowledgeBase {
@@ -31,6 +40,7 @@ export interface ChatbotMessage {
   relatedPlaceId?: string;
   relatedPlaces?: { id: string; name: string }[];
   citations?: ChatbotCitation[];
+  evidenceStatus?: ChatbotEvidenceStatus;
   createdAt: string;
 }
 
@@ -39,4 +49,5 @@ export interface ChatbotResponse {
   relatedPlaceId?: string;
   relatedPlaces?: { id: string; name: string }[];
   citations?: ChatbotCitation[];
+  evidenceStatus?: ChatbotEvidenceStatus;
 }

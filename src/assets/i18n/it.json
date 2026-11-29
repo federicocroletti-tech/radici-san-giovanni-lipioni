@@ -272,6 +272,21 @@
     "openPlace": "Apri sulla mappa",
     "citations": "Fonti collegate",
     "consultedAt": "consultata il",
+    "evidence": {
+      "verified": "Contenuto approvato e verificato",
+      "attributed": "Affermazione attribuita alla fonte approvata; non equivale a verifica indipendente",
+      "demo": "Contenuto dimostrativo, non fonte storica",
+      "practical-unverified": "Dato pratico non verificato e non disponibile",
+      "unknown": "Non conosco la risposta: manca una fonte approvata",
+      "out-of-domain": "Richiesta fuori dall’ambito della guida Radici"
+    },
+    "responses": {
+      "approvedSource": "La scheda approvata riporta l’informazione seguente:",
+      "attributedSource": "Le fonti approvate riportano l’affermazione seguente; la presento attribuita alla fonte, non come fatto verificato in modo indipendente:",
+      "practicalUnavailable": "Non ho dati verificati e aggiornati su orari, parcheggi, trasporti, ristoranti, prezzi, eventi o accessibilità. Non li stimo: verifica con il Comune o con le strutture locali.",
+      "unknown": "Non conosco la risposta: non trovo una fonte approvata che la supporti.",
+      "outOfDomain": "Posso aiutarti solo con i contenuti della guida Radici su San Giovanni Lipioni. Non rispondo a questa richiesta fuori tema."
+    },
     "newConversation": "Nuova chat",
     "suggestions": "Domande suggerite",
     "quickPrompts": [
@@ -279,7 +294,7 @@
       "Dove si trova Fontana Vecchia?",
       "Quale itinerario mi consigli?",
       "Cosa vedere vicino alla piazza?",
-      "Ci sono parcheggi o orari?"
+      "Ci sono parcheggi o orari a San Giovanni Lipioni?"
     ],
     "thinking": "Sto controllando i dati disponibili..."
   },

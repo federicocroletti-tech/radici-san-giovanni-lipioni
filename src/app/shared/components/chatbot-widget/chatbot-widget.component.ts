@@ -191,6 +191,7 @@ export class ChatbotWidgetComponent {
           response.relatedPlaceId,
           response.relatedPlaces,
           response.citations,
+          response.evidenceStatus,
         ),
       ]);
     } catch {
@@ -228,6 +229,7 @@ export class ChatbotWidgetComponent {
     relatedPlaceId?: string,
     relatedPlaces?: ChatbotMessage['relatedPlaces'],
     citations?: ChatbotMessage['citations'],
+    evidenceStatus?: ChatbotMessage['evidenceStatus'],
   ): ChatbotMessage {
     return {
       id: crypto.randomUUID(),
@@ -236,6 +238,7 @@ export class ChatbotWidgetComponent {
       relatedPlaceId,
       relatedPlaces,
       citations,
+      evidenceStatus,
       createdAt: new Date().toISOString(),
     };
   }

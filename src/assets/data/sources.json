@@ -27,6 +27,7 @@
     "supports": [
       {
         "placeId": "chiesa-santa-maria",
+        "approvalStatus": "approved",
         "claims": [
           "La scheda CEI identifica l'edificio come chiesa parrocchiale di Santa Maria delle Grazie a San Giovanni Lipioni."
         ]

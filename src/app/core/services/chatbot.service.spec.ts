@@ -94,7 +94,11 @@ const sources: Source[] = [
     url: 'https://example.test/centro',
     consultedAt: '2026-11-25',
     supports: [
-      { placeId: 'centro-storico', claims: ['Il centro occupa il crinale del borgo.'] },
+      {
+        placeId: 'centro-storico',
+        approvalStatus: 'approved',
+        claims: ['Il centro occupa il crinale del borgo.'],
+      },
     ],
   },
   {
@@ -105,15 +109,38 @@ const sources: Source[] = [
     citation: 'Scheda relativa alla fontana.',
     url: 'https://example.test/fontana',
     consultedAt: '2026-11-25',
-    supports: [{ placeId: 'fontana-vecchia', claims: ['La fontana è un luogo storico.'] }],
+    supports: [
+      {
+        placeId: 'fontana-vecchia',
+        approvalStatus: 'approved',
+        claims: ['La fontana è un luogo storico.'],
+      },
+    ],
   },
 ];
 
 describe('ChatbotService', () => {
   let service: ChatbotService;
+  let currentLanguage: 'it' | 'en' | 'fr';
 
   beforeEach(() => {
-    const knowledge: ChatbotKnowledgeBase = { entries: [] };
+    currentLanguage = 'it';
+    const knowledge: ChatbotKnowledgeBase = {
+      entries: [
+        {
+          id: 'itinerari',
+          intent: 'itinerary_help',
+          keywords: ['itinerari', 'percorsi', 'route', 'itineraries'],
+          answer: {
+            it: 'Itinerari dimostrativi',
+            en: 'Demonstration itineraries',
+            fr: 'Itinéraires de démonstration',
+          },
+          source: 'chatbot-knowledge.json',
+          contentClass: 'demo',
+        },
+      ],
+    };
     const injector = Injector.create({
       providers: [
         {
@@ -123,9 +150,9 @@ describe('ChatbotService', () => {
         {
           provide: LanguageService,
           useValue: {
-            currentLanguage: () => 'it',
-            localize: (value: { it: string } | string | undefined) =>
-              typeof value === 'string' ? value : (value?.it ?? ''),
+            currentLanguage: () => currentLanguage,
+            localize: (value: { it: string; en?: string; fr?: string } | string | undefined) =>
+              typeof value === 'string' ? value : (value?.[currentLanguage] ?? value?.it ?? ''),
             t: (key: string) => (key === 'location.intro' ? 'Nell’Alto Vastese, in Abruzzo.' : key),
           },
         },
@@ -138,29 +165,18 @@ describe('ChatbotService', () => {
     service = runInInjectionContext(injector, () => new ChatbotService());
   });
 
-  it('recommends a route and links its stops for broad visit questions', async () => {
+  it('keeps fallback itinerary guidance explicitly classified as demo content', async () => {
     const response = await service.ask('Cosa vedere in paese?');
 
-    expect(response.text).toContain('Centro storico');
-    expect(response.relatedPlaces?.map((place) => place.id)).toEqual([
-      'centro-storico',
-      'fontana-vecchia',
-    ]);
+    expect(response.text).toBe('Itinerari dimostrativi');
+    expect(response.evidenceStatus).toBe('demo');
+    expect(response.citations).toBeUndefined();
   });
 
-  it('answers place questions with map links to related places', async () => {
-    const response = await service.ask('Dove si trova Fontana Vecchia?');
-
-    expect(response.relatedPlaceId).toBe('fontana-vecchia');
-    expect(response.relatedPlaces?.[0]).toEqual({
-      id: 'centro-storico',
-      name: 'Centro storico',
-    });
-  });
-
-  it('returns only registered source claims supporting the matched place', async () => {
+  it('retrieves only explicitly approved source claims with their citations', async () => {
     const response = await service.ask('Parlami del centro storico');
 
+    expect(response.evidenceStatus).toBe('attributed');
     expect(response.citations).toEqual([
       expect.objectContaining({
         id: 'source-centro',
@@ -170,17 +186,38 @@ describe('ChatbotService', () => {
     ]);
   });
 
+  it('does not return unreviewed historical claims as facts', async () => {
+    const response = await service.ask(
+      'In quale secolo è stata costruita la Fontana Vecchia?',
+    );
+
+    expect(response.evidenceStatus).toBe('unknown');
+    expect(response.citations).toBeUndefined();
+  });
+
   it('does not invent practical details such as opening hours', async () => {
     const response = await service.ask('Quali sono gli orari della Fontana Vecchia?');
 
-    expect(response.text).toContain('non riportano informazioni aggiornate');
-    expect(response.relatedPlaces?.[0]?.id).toBe('fontana-vecchia');
+    expect(response.evidenceStatus).toBe('practical-unverified');
+    expect(response.citations).toBeUndefined();
   });
 
-  it('answers where the village is and links to the map', async () => {
-    const response = await service.ask('Dove si trova San Giovanni Lipioni?');
+  it('blocks questions outside the guide domain', async () => {
+    const response = await service.ask('Qual è la capitale del Giappone?');
 
-    expect(response.text).toContain('Alto Vastese');
-    expect(response.relatedPlaceId).toBe('centro-storico');
+    expect(response.evidenceStatus).toBe('out-of-domain');
+    expect(response.citations).toBeUndefined();
+  });
+
+  it('retrieves cited records from English and French place names', async () => {
+    currentLanguage = 'en';
+    const english = await service.ask('Tell me about the Historic centre');
+    currentLanguage = 'fr';
+    const french = await service.ask('Parle-moi du Centre historique');
+
+    expect(english.evidenceStatus).toBe('attributed');
+    expect(english.citations?.[0]?.id).toBe('source-centro');
+    expect(french.evidenceStatus).toBe('attributed');
+    expect(french.citations?.[0]?.id).toBe('source-centro');
   });
 });

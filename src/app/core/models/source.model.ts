@@ -1,6 +1,7 @@
 export interface SourceSupport {
   placeId: string;
   claims: string[];
+  approvalStatus?: 'approved' | 'unreviewed';
 }
 
 export interface Source {

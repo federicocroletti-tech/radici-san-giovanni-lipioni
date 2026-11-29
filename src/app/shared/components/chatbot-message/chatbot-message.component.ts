@@ -7,6 +7,11 @@ import { LanguageService } from '../../../core/services/language.service';
   template: `
     <article class="chat-message" [class.user]="message.role === 'user'">
       <p>{{ message.text }}</p>
+      @if (message.role === 'assistant' && message.evidenceStatus) {
+        <p class="chatbot-evidence" [attr.data-evidence-status]="message.evidenceStatus">
+          {{ i18n.t('chatbot.evidence.' + message.evidenceStatus) }}
+        </p>
+      }
       @if (message.role === 'assistant' && message.citations?.length) {
         <section class="chatbot-citations" [attr.aria-label]="i18n.t('chatbot.citations')">
           <h3>{{ i18n.t('chatbot.citations') }}</h3>

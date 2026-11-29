@@ -272,6 +272,21 @@
     "openPlace": "Ouvrir sur la carte",
     "citations": "Sources associées",
     "consultedAt": "consultée le",
+    "evidence": {
+      "verified": "Contenu approuvé et vérifié",
+      "attributed": "Affirmation attribuée à une source approuvée ; cela ne constitue pas une vérification indépendante",
+      "demo": "Contenu de démonstration, pas une source historique",
+      "practical-unverified": "Information pratique non vérifiée et indisponible",
+      "unknown": "Je ne connais pas la réponse : aucune source approuvée ne l’étaye",
+      "out-of-domain": "Demande hors du champ du guide Radici"
+    },
+    "responses": {
+      "approvedSource": "La fiche approuvée rapporte l’information suivante :",
+      "attributedSource": "Les sources approuvées rapportent l’affirmation suivante ; elle est attribuée à la source et non présentée comme un fait vérifié de manière indépendante :",
+      "practicalUnavailable": "Je ne dispose pas d’informations vérifiées et à jour sur les horaires, le stationnement, les transports, les restaurants, les prix, les événements ou l’accessibilité. Je ne les estime pas : vérifie auprès de la commune ou des établissements locaux.",
+      "unknown": "Je ne connais pas la réponse : je ne trouve aucune source approuvée pour l’étayer.",
+      "outOfDomain": "Je peux uniquement aider avec le contenu du guide Radici sur San Giovanni Lipioni. Cette demande est hors sujet."
+    },
     "newConversation": "Nouvelle conversation",
     "suggestions": "Questions suggérées",
     "quickPrompts": [
@@ -279,7 +294,7 @@
       "Où se trouve Fontana Vecchia ?",
       "Quel parcours conseilles-tu ?",
       "Que voir près de la place ?",
-      "Y a-t-il des parkings ou des horaires ?"
+      "Y a-t-il des parkings ou des horaires à San Giovanni Lipioni ?"
     ],
     "thinking": "Je vérifie les données disponibles..."
   },

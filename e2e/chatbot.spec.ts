@@ -86,7 +86,7 @@ test('translated chatbot prompts fit a narrow mobile panel', async ({ page }) =>
     .toBe(true);
 });
 
-test('place answers show registered supporting sources and conflicting claims @critical-flow:chatbot-sources', async ({ page }) => {
+test('approved place answers show their registered supporting source @critical-flow:chatbot-sources', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Rifiuta opzionali' }).click();
   await page.locator('.chat-fab').click();
@@ -94,16 +94,106 @@ test('place answers show registered supporting sources and conflicting claims @c
   const panel = page.locator('.chat-panel');
   await panel
     .getByLabel('Scrivi la tua domanda')
-    .fill('Parlami della Chiesa di Santa Maria delle Grazie');
+    .fill('La scheda CEI identifica la Chiesa di Santa Maria delle Grazie come parrocchia?');
   await panel.getByRole('button', { name: 'Invia' }).click();
 
+  await expect(panel.locator('[data-evidence-status="attributed"]')).toBeVisible();
   const citations = panel.locator('.chatbot-citations');
   await expect(citations).toBeVisible();
   await expect(
     citations.getByRole('link', {
-      name: 'La Chiesa di Santa Maria delle Grazie di San Giovanni Lipioni (CH)',
+      name: 'San Giovanni Lipioni (CH) | Chiesa di Santa Maria delle Grazie',
     }),
-  ).toHaveAttribute('href', 'https://www.altovastese.it/arte/santa-maria-delle-grazie-san-giovanni-lipioni/');
-  await expect(citations).toContainText('XVI secolo');
-  await expect(citations).toContainText('XVII secolo');
+  ).toHaveAttribute(
+    'href',
+    'https://www.beweb.chiesacattolica.it/edificios/edificio/26939/San+Giovanni+Lipioni+%28CH%29+%7C+Chiesa+di+Santa+Maria+delle+Grazie',
+  );
+  await expect(citations).toContainText("La scheda CEI identifica l'edificio");
+});
+
+test('unapproved historical dates are not returned as facts', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Rifiuta opzionali' }).click();
+  await page.locator('.chat-fab').click();
+
+  const panel = page.locator('.chat-panel');
+  await panel
+    .getByLabel('Scrivi la tua domanda')
+    .fill('In quale secolo è stata costruita la Chiesa di Santa Maria delle Grazie?');
+  await panel.getByRole('button', { name: 'Invia' }).click();
+
+  await expect(panel.locator('[data-evidence-status="unknown"]')).toBeVisible();
+  await expect(panel.locator('.chatbot-citations')).toHaveCount(0);
+});
+
+test('practical details without current sources are explicitly unavailable', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Rifiuta opzionali' }).click();
+  await page.locator('.chat-fab').click();
+
+  const panel = page.locator('.chat-panel');
+  await panel
+    .getByLabel('Scrivi la tua domanda')
+    .fill('Quali sono gli orari della Chiesa di Santa Maria delle Grazie?');
+  await panel.getByRole('button', { name: 'Invia' }).click();
+
+  await expect(panel.locator('[data-evidence-status="practical-unverified"]')).toBeVisible();
+  await expect(panel.locator('.chatbot-citations')).toHaveCount(0);
+});
+
+test('offline project guidance is visibly marked as demo content', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Rifiuta opzionali' }).click();
+  await page.locator('.chat-fab').click();
+
+  const panel = page.locator('.chat-panel');
+  await panel.getByLabel('Scrivi la tua domanda').fill('Cosa offre il progetto Radici?');
+  await panel.getByRole('button', { name: 'Invia' }).click();
+
+  await expect(panel.locator('[data-evidence-status="demo"]')).toBeVisible();
+  await expect(panel.locator('.chatbot-citations')).toHaveCount(0);
+});
+
+test('requests outside the guide domain are refused', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Rifiuta opzionali' }).click();
+  await page.locator('.chat-fab').click();
+
+  const panel = page.locator('.chat-panel');
+  await panel.getByLabel('Scrivi la tua domanda').fill('Qual è la capitale del Giappone?');
+  await panel.getByRole('button', { name: 'Invia' }).click();
+
+  await expect(panel.locator('[data-evidence-status="out-of-domain"]')).toBeVisible();
+  await expect(panel.locator('.chatbot-citations')).toHaveCount(0);
+
+  await panel.getByLabel('Scrivi la tua domanda').fill('Quali ristoranti consigli a Parigi?');
+  await panel.getByRole('button', { name: 'Invia' }).click();
+  await expect(panel.locator('[data-evidence-status="out-of-domain"]')).toHaveCount(2);
+});
+
+test('approved-source retrieval works in English and French', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Rifiuta opzionali' }).click();
+  await page.locator('.chat-fab').click();
+  await page.locator('.language-select').selectOption('en');
+
+  let panel = page.locator('.chat-panel');
+  await panel
+    .getByLabel('Write your question')
+    .fill('Is Santa Maria delle Grazie listed as a parish church?');
+  await panel.getByRole('button', { name: 'Send' }).click();
+  await expect(panel.locator('[data-evidence-status="attributed"]')).toBeVisible();
+  await expect(panel.locator('.chatbot-citations')).toContainText('Conferenza Episcopale Italiana');
+
+  await page.locator('.language-select').selectOption('fr');
+  panel = page.locator('.chat-panel');
+  await panel
+    .getByLabel('Écris ta question')
+    .fill('La fiche CEI classe-t-elle Santa Maria comme église paroissiale ?');
+  await panel.getByRole('button', { name: 'Envoyer' }).click();
+  await expect(panel.locator('[data-evidence-status="attributed"]')).toHaveCount(2);
+  await expect(panel.locator('.chatbot-citations')).toHaveCount(2);
+  await expect(panel.locator('.chatbot-citations').last()).toContainText(
+    'Conferenza Episcopale Italiana',
+  );
 });

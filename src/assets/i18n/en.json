@@ -272,6 +272,21 @@
     "openPlace": "Open on map",
     "citations": "Related sources",
     "consultedAt": "consulted on",
+    "evidence": {
+      "verified": "Approved and verified content",
+      "attributed": "Claim attributed to an approved source; this is not independent verification",
+      "demo": "Demonstration content, not a historical source",
+      "practical-unverified": "Unverified and unavailable practical information",
+      "unknown": "I don't know: no approved source supports an answer",
+      "out-of-domain": "Request outside the scope of the Radici guide"
+    },
+    "responses": {
+      "approvedSource": "The approved record reports the following information:",
+      "attributedSource": "Approved sources report the following claim; it is attributed to the source, not presented as independently verified fact:",
+      "practicalUnavailable": "I don't have verified, up-to-date information about opening hours, parking, transport, restaurants, prices, events or accessibility. I won't estimate it; check with the municipality or local venues.",
+      "unknown": "I don't know the answer: I can't find an approved source to support it.",
+      "outOfDomain": "I can only help with Radici guide content about San Giovanni Lipioni. This request is outside that scope."
+    },
     "newConversation": "New chat",
     "suggestions": "Suggested questions",
     "quickPrompts": [
@@ -279,7 +294,7 @@
       "Where is Fontana Vecchia?",
       "Which route do you recommend?",
       "What is near the square?",
-      "Are there parking or opening hours?"
+      "Are there parking or opening hours in San Giovanni Lipioni?"
     ],
     "thinking": "Checking the available data..."
   },

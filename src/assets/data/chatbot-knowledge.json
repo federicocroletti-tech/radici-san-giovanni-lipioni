@@ -3,6 +3,7 @@
     {
       "id": "cosa-e-radici",
       "intent": "project_info",
+      "contentClass": "demo",
       "keywords": ["radici", "progetto", "app", "guida", "what is", "project", "guide"],
       "answer": {
         "it": "Radici San Giovanni Lipioni e una guida digitale dimostrativa con mappa, itinerari, racconti e contenuti controllati sul borgo. I marker principali usano dati OpenStreetMap; racconti e testi editoriali restano da verificare prima dell'uso ufficiale.",
@@ -14,6 +15,7 @@
     {
       "id": "mappa",
       "intent": "map_help",
+      "contentClass": "demo",
       "keywords": ["mappa", "marker", "luoghi", "esplora", "map", "places", "markers", "explore"],
       "answer": {
         "it": "Puoi aprire la pagina Esplora per vedere luoghi mappati da OpenStreetMap, filtrare per categoria e leggere le schede. Le note fonte indicano quali dati arrivano da OSM e cosa resta editoriale.",
@@ -26,6 +28,7 @@
     {
       "id": "itinerari",
       "intent": "itinerary_help",
+      "contentClass": "demo",
       "keywords": ["itinerari", "percorsi", "camminata", "route", "itineraries", "walk"],
       "answer": {
         "it": "Sono disponibili tre itinerari basati sui luoghi mappati: Centro, piazza e memoria valdese; Scalinate e vie del centro; Fontana Vecchia e Santa Liberata. Tempi e percorribilita vanno verificati sul posto.",
@@ -37,6 +40,7 @@
     {
       "id": "racconti",
       "intent": "stories_help",
+      "contentClass": "demo",
       "keywords": [
         "racconti",
         "memoria",
@@ -56,6 +60,7 @@
     {
       "id": "privacy",
       "intent": "privacy_help",
+      "contentClass": "demo",
       "keywords": ["privacy", "cookie", "consenso", "gdpr", "consent"],
       "answer": {
         "it": "Il progetto usa localStorage per lingua e preferenze cookie. Analytics e marketing restano disattivati finche non viene dato consenso esplicito.",

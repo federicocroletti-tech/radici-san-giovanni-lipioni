@@ -985,6 +985,24 @@ dd {
   overflow-wrap: anywhere;
 }
 
+.chatbot-evidence {
+  display: inline-block;
+  margin-top: 0.5rem !important;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.chatbot-evidence {
+  display: inline-block;
+  margin-top: 0.5rem !important;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
 .chatbot-citations {
   margin-top: 0.75rem;
   border-top: 1px solid var(--color-border);
