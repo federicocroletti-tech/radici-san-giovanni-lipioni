@@ -17,6 +17,8 @@
     "validate:itineraries": "node scripts/validate-itinerary-data.mjs",
     "test:publication-readiness": "node --test scripts/validate-publication-readiness.test.mjs",
     "validate:publication-ready": "node scripts/validate-publication-readiness.mjs",
+    "social:instagram:prototype": "node scripts/generate-instagram-prototype.mjs",
+    "test:instagram-prototype": "node --test scripts/generate-instagram-prototype.test.mjs",
     "test:place-validation": "npm run test:place-coordinates && npm run test:place-data && npm run test:timeline-data && npm run test:itinerary-data && npm run test:publication-readiness",
     "validate:places": "npm run validate:place-coordinates && npm run validate:place-data && npm run validate:timeline-data && npm run validate:itineraries",
     "mobile:build": "npm run build && npx cap sync",

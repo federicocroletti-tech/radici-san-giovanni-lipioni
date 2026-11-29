@@ -1,0 +1,9 @@
+{
+  "campaignId": "pilota-app-instagram-2026",
+  "locale": "it",
+  "placeIds": ["centro-storico", "piazza-largo-popolo", "fontana-vecchia"],
+  "storyId": "fontana-vecchia-memoria",
+  "itineraryId": "cuore-del-borgo",
+  "instagramHandle": null,
+  "baseUrl": "https://radici-san-giovanni-lipioni.onrender.com"
+}

@@ -1,0 +1,223 @@
+{
+  "campaignId": "pilota-app-instagram-2026",
+  "generatedAt": "2026-11-29T21:19:55.649Z",
+  "baseUrl": "https://radici-san-giovanni-lipioni.onrender.com",
+  "locale": "it",
+  "profile": {
+    "handle": null,
+    "verified": false
+  },
+  "releaseBlockers": [
+    "Confermare handle e titolarità del profilo Instagram prima della pubblicazione."
+  ],
+  "sources": {
+    "places": {
+      "path": "src/assets/data/places.json",
+      "sha256": "b5759c2971e4acd406196209e151164af4132db2ecd41d3b608d607482ad5fbc"
+    },
+    "stories": {
+      "path": "src/assets/data/stories.json",
+      "sha256": "805ff28ec484a1e20c2a8573b00cf3b6c3939de335b9a68a8519a0332cb28af0"
+    },
+    "itineraries": {
+      "path": "src/assets/data/itineraries.json",
+      "sha256": "7c815343ac67edfdaf9c4079362dc7eea5e26b0f00faf2e871af2b32cb17bd4e"
+    },
+    "imageAssets": {
+      "path": "src/assets/data/image-assets.json",
+      "sha256": "5e9c8ce174c92faa65cc4d57b9b8283f0df9a413f7c9746dd4bff171ea9b3333"
+    }
+  },
+  "automaticPublishingEnabled": false,
+  "items": [
+    {
+      "id": "place-centro-storico",
+      "contentId": "centro-storico",
+      "type": "place",
+      "title": "Centro storico",
+      "sourceRef": "src/assets/data/places.json#centro-storico",
+      "sourceSha256": "b5759c2971e4acd406196209e151164af4132db2ecd41d3b608d607482ad5fbc",
+      "sourceStatus": "to-verify",
+      "sourceImage": "assets/images/commons-san-giovanni-lipioni-panorama.jpg",
+      "imageRightsStatus": "rights-documented",
+      "imageRights": {
+        "path": "assets/images/commons-san-giovanni-lipioni-panorama.jpg",
+        "type": "photograph",
+        "status": "rights-documented",
+        "author": "Bluholmes82",
+        "source": "https://commons.wikimedia.org/wiki/File:San_giovanni_lipioni.JPG",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Bluholmes82, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:San_giovanni_lipioni.JPG",
+        "notes": "Panorama del borgo risalente al 10 aprile 2005 secondo i dati EXIF. Assegnata al record centro-storico come veduta generale; non sostituisce fotografie documentarie dei monumenti."
+      },
+      "imageDerivativeLicense": "CC BY-SA 3.0",
+      "imagePath": "assets/images/commons-san-giovanni-lipioni-panorama.jpg",
+      "caption": "Centro storico: Borgo di crinale con vicoli, passaggi arcuati e affacci sulla valle del Trigno.\n\nBozza tratta dalla scheda app, ancora in verifica. Non pubblicare prima dell’approvazione. Link in bio.\n\nImmagine: Bluholmes82, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:San_giovanni_lipioni.JPG. Ritaglio per il layout social; adattamento distribuito con CC BY-SA 3.0.",
+      "targetUrl": "https://radici-san-giovanni-lipioni.onrender.com/esplora?place=centro-storico&utm_source=instagram&utm_medium=social&utm_campaign=pilota-app-instagram-2026&utm_content=centro-storico",
+      "approvalStatus": "draft",
+      "humanApprovalRequired": true,
+      "publication": {
+        "enabled": false,
+        "permalink": null
+      },
+      "blockers": [
+        "Contenuto del luogo non verificato con fonti editoriali.",
+        "Scheda app non marcata come pubblicata.",
+        "Coordinate non verificate sul posto.",
+        "Diritti/provenienza del logo non documentati; usato solo il wordmark."
+      ],
+      "slideFiles": [
+        "social/instagram/prototype/generated/place-centro-storico-01.png",
+        "social/instagram/prototype/generated/place-centro-storico-02.png",
+        "social/instagram/prototype/generated/place-centro-storico-03.png"
+      ]
+    },
+    {
+      "id": "place-piazza-largo-popolo",
+      "contentId": "piazza-largo-popolo",
+      "type": "place",
+      "title": "Piazza Largo del Popolo",
+      "sourceRef": "src/assets/data/places.json#piazza-largo-popolo",
+      "sourceSha256": "b5759c2971e4acd406196209e151164af4132db2ecd41d3b608d607482ad5fbc",
+      "sourceStatus": "to-verify",
+      "sourceImage": "assets/images/piazza-memory.svg",
+      "imageRightsStatus": "rights-unverified",
+      "imageRights": {
+        "path": "assets/images/piazza-memory.svg",
+        "type": "placeholder-illustration",
+        "status": "rights-unverified",
+        "author": null,
+        "source": null,
+        "license": null,
+        "attribution": null,
+        "notes": "Placeholder illustration; not documentary imagery."
+      },
+      "imageDerivativeLicense": null,
+      "imagePath": null,
+      "caption": "Piazza Largo del Popolo: Spazio centrale del borgo, adatto come punto di arrivo e di incontro.\n\nBozza tratta dalla scheda app, ancora in verifica. Non pubblicare prima dell’approvazione. Link in bio.",
+      "targetUrl": "https://radici-san-giovanni-lipioni.onrender.com/esplora?place=piazza-largo-popolo&utm_source=instagram&utm_medium=social&utm_campaign=pilota-app-instagram-2026&utm_content=piazza-largo-popolo",
+      "approvalStatus": "draft",
+      "humanApprovalRequired": true,
+      "publication": {
+        "enabled": false,
+        "permalink": null
+      },
+      "blockers": [
+        "Contenuto del luogo non verificato con fonti editoriali.",
+        "Scheda app non marcata come pubblicata.",
+        "Coordinate non verificate sul posto.",
+        "Diritti dell’immagine della scheda non documentati; immagine esclusa.",
+        "Diritti/provenienza del logo non documentati; usato solo il wordmark."
+      ],
+      "slideFiles": [
+        "social/instagram/prototype/generated/place-piazza-largo-popolo-01.png",
+        "social/instagram/prototype/generated/place-piazza-largo-popolo-02.png",
+        "social/instagram/prototype/generated/place-piazza-largo-popolo-03.png"
+      ]
+    },
+    {
+      "id": "place-fontana-vecchia",
+      "contentId": "fontana-vecchia",
+      "type": "place",
+      "title": "Fontana Vecchia",
+      "sourceRef": "src/assets/data/places.json#fontana-vecchia",
+      "sourceSha256": "b5759c2971e4acd406196209e151164af4132db2ecd41d3b608d607482ad5fbc",
+      "sourceStatus": "to-verify",
+      "sourceImage": "assets/images/fontana.svg",
+      "imageRightsStatus": "rights-unverified",
+      "imageRights": {
+        "path": "assets/images/fontana.svg",
+        "type": "placeholder-illustration",
+        "status": "rights-unverified",
+        "author": null,
+        "source": null,
+        "license": null,
+        "attribution": null,
+        "notes": "Placeholder illustration; not documentary imagery. Not currently assigned to a place record."
+      },
+      "imageDerivativeLicense": null,
+      "imagePath": null,
+      "caption": "Fontana Vecchia: Fontana storica in pietra, legata agli usi quotidiani dell'acqua.\n\nBozza tratta dalla scheda app, ancora in verifica. Non pubblicare prima dell’approvazione. Link in bio.",
+      "targetUrl": "https://radici-san-giovanni-lipioni.onrender.com/esplora?place=fontana-vecchia&utm_source=instagram&utm_medium=social&utm_campaign=pilota-app-instagram-2026&utm_content=fontana-vecchia",
+      "approvalStatus": "draft",
+      "humanApprovalRequired": true,
+      "publication": {
+        "enabled": false,
+        "permalink": null
+      },
+      "blockers": [
+        "Contenuto del luogo non verificato con fonti editoriali.",
+        "Scheda app non marcata come pubblicata.",
+        "Coordinate non verificate sul posto.",
+        "Diritti dell’immagine della scheda non documentati; immagine esclusa.",
+        "Diritti/provenienza del logo non documentati; usato solo il wordmark."
+      ],
+      "slideFiles": [
+        "social/instagram/prototype/generated/place-fontana-vecchia-01.png",
+        "social/instagram/prototype/generated/place-fontana-vecchia-02.png",
+        "social/instagram/prototype/generated/place-fontana-vecchia-03.png"
+      ]
+    },
+    {
+      "id": "story-fontana-vecchia-memoria",
+      "contentId": "fontana-vecchia-memoria",
+      "type": "story",
+      "title": "Fontana Vecchia, acqua e memoria",
+      "sourceRef": "src/assets/data/stories.json#fontana-vecchia-memoria",
+      "sourceSha256": "805ff28ec484a1e20c2a8573b00cf3b6c3939de335b9a68a8519a0332cb28af0",
+      "sourceStatus": "missing",
+      "isMock": true,
+      "caption": "Fontana Vecchia, acqua e memoria\n\nUna suggestione mock collegata a Fontana Vecchia, punto reale mappato come monumento.\n\nContenuto dimostrativo: non è un ricordo reale. Non pubblicare come testimonianza.",
+      "targetUrl": "https://radici-san-giovanni-lipioni.onrender.com/racconti?utm_source=instagram&utm_medium=social&utm_campaign=pilota-app-instagram-2026&utm_content=fontana-vecchia-memoria",
+      "approvalStatus": "draft",
+      "humanApprovalRequired": true,
+      "publication": {
+        "enabled": false,
+        "permalink": null
+      },
+      "blockers": [
+        "Racconto dimostrativo/mock: non è una testimonianza reale.",
+        "Fonti del racconto non verificate.",
+        "Manca il consenso documentato per la pubblicazione social.",
+        "Diritti/provenienza del logo non documentati; usato solo il wordmark."
+      ],
+      "slideFiles": [
+        "social/instagram/prototype/generated/story-fontana-vecchia-memoria-01.png"
+      ]
+    },
+    {
+      "id": "itinerary-cuore-del-borgo",
+      "contentId": "cuore-del-borgo",
+      "type": "itinerary",
+      "title": "Centro, piazza e memoria valdese",
+      "sourceRef": "src/assets/data/itineraries.json#cuore-del-borgo",
+      "sourceSha256": "7c815343ac67edfdaf9c4079362dc7eea5e26b0f00faf2e871af2b32cb17bd4e",
+      "verificationStatus": "unverified",
+      "stopIds": [
+        "centro-storico",
+        "piazza-largo-popolo",
+        "mostra-valdese",
+        "chiesa-santa-maria"
+      ],
+      "caption": "Centro, piazza e memoria valdese\n\nUn percorso breve tra centro storico, Piazza Largo del Popolo, mostra e chiesa.\n\nPercorso non verificato sul posto: verifica tappe, tempi e accessibilità prima della visita. Non pubblicare prima dell’approvazione.",
+      "targetUrl": "https://radici-san-giovanni-lipioni.onrender.com/itinerari?utm_source=instagram&utm_medium=social&utm_campaign=pilota-app-instagram-2026&utm_content=cuore-del-borgo",
+      "approvalStatus": "draft",
+      "humanApprovalRequired": true,
+      "publication": {
+        "enabled": false,
+        "permalink": null
+      },
+      "blockers": [
+        "Itinerario non verificato sul posto.",
+        "Accessibilità, tempi e condizioni delle tappe richiedono verifica sul posto.",
+        "Diritti/provenienza del logo non documentati; usato solo il wordmark."
+      ],
+      "slideFiles": [
+        "social/instagram/prototype/generated/itinerary-cuore-del-borgo-01.png",
+        "social/instagram/prototype/generated/itinerary-cuore-del-borgo-02.png",
+        "social/instagram/prototype/generated/itinerary-cuore-del-borgo-03.png",
+        "social/instagram/prototype/generated/itinerary-cuore-del-borgo-04.png"
+      ]
+    }
+  ]
+}
