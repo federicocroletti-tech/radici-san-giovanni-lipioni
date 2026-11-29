@@ -7,7 +7,7 @@
 3. **Amministrazione (implementata):** autenticazione OIDC, API CRUD protetta, workflow editoriale, gestione immagini, audit e console Angular all'indirizzo `/admin`. La scheda editoriale è modificabile in JSON, senza intervenire sui file sorgente.
 4. **Attivazione:** configurare il deployment serverless, OIDC e database; mantenere il fallback durante il rollout e rimuoverlo solo con una decisione esplicita.
 
-Il backend è Node/Express: `backend/server.mjs` mantiene l'avvio locale, mentre `api/[...path].mjs` riusa la stessa app come funzione Vercel. PostgreSQL e storage immagini sono provider esterni; credenziali e configurazione OIDC restano variabili d'ambiente. La console non abilita l'accesso finché questi valori non sono impostati.
+Il backend è Node/Express: `backend/server.mjs` mantiene l'avvio locale, mentre `api/index.mjs` riusa la stessa app come funzione Vercel. Le rewrite Vercel inoltrano tutti i percorsi annidati `/api/*` alla funzione preservando il percorso originale. PostgreSQL e storage immagini sono provider esterni; credenziali e configurazione OIDC restano variabili d'ambiente. La console non abilita l'accesso finché questi valori non sono impostati.
 
 ## Inventario dei dati esistenti
 
@@ -88,7 +88,7 @@ Ogni mutazione e transizione scrive, in transazione, attore autenticato, entita'
 ## Configurazione e comandi
 
 - Frontend: valorizzare in `src/index.html` (o nella variante di deployment) `editorial-api-base-url` con `/api/v1` e i meta tag `editorial-oidc-authority`, `editorial-oidc-client-id`, `editorial-oidc-api-scope`. Per provider come Auth0 che richiedono un'audience API nella richiesta di autorizzazione, valorizzare anche `editorial-oidc-api-audience`. Registrare `https://<dominio>/admin/callback` e `https://<dominio>/admin` come redirect URI del client OIDC.
-- Vercel: `vercel.json` esegue `npm run build`, pubblica `dist/radici-san-giovanni-lipioni/browser` e instrada `/api/*` alla funzione Node `api/[...path].mjs`. Il runtime target è Node 22. Collegare lo store Blob privato al progetto per fornire `BLOB_READ_WRITE_TOKEN` allo SDK `@vercel/blob`; il token resta nel dashboard e non va copiato nel repository.
+- Vercel: `vercel.json` esegue `npm run build`, pubblica `dist/radici-san-giovanni-lipioni/browser` e instrada `/api/*` alla funzione Node `api/index.mjs`, inoltrando il percorso richiesto tramite `__vercel_path`. Il runtime target è Node 22. Collegare lo store Blob privato al progetto per fornire `BLOB_READ_WRITE_TOKEN` allo SDK `@vercel/blob`; il token resta nel dashboard e non va copiato nel repository.
 - Backend Vercel: impostare come variabili segrete `DATABASE_URL` (stringa pooled Neon con TLS), `PGSSLMODE=require`, `PGPOOL_MAX=3`, `OIDC_ISSUER`, `OIDC_AUDIENCE` e `OIDC_JWKS_URL`. `ASSET_STORAGE_DIR` serve solo per `npm run api:start` in locale; Vercel usa lo store Blob privato. `EDITORIAL_CORS_ORIGINS` serve solo se il client è ospitato su un'origine diversa.
 - Frontend: `src/index.html` usa `/api/v1` sullo stesso dominio. I meta tag `editorial-oidc-authority`, `editorial-oidc-client-id`, `editorial-oidc-api-scope` e `editorial-oidc-api-audience` contengono solo configurazione pubblica del client SPA. Registrare il dominio Vercel definitivo in Auth0 per callback, logout e web origins.
 - Auth0: creare un'applicazione SPA e un'API con firma RS256; impostare authority all'issuer del tenant (con slash finale), client ID, audience all'identificativo dell'API e uno scope definito nell'API. Nel backend usare lo stesso issuer e audience e il JWKS URL `${issuer}.well-known/jwks.json`. L'API assegna i ruoli editoriali tramite il subject OIDC registrato in `editorial_users`, non tramite ruoli Auth0. Non inserire segreti nell'HTML: il client SPA usa Authorization Code + PKCE.
@@ -121,16 +121,17 @@ Provider personali creati:
 Completato in Auth0 (configurazione esistente):
 
 - [x] SPA `Radici San Giovanni Lipioni - Editorial Admin` e API `Radici Editorial API` con audience `radici-editorial-api`.
-- [x] Permesso `editorial:access` creato.
-- [x] Callback/logout/web origins configurati per localhost e Render; il dominio Vercel non è ancora noto.
+- [x] Permesso `editorial:access` creato e concesso alla SPA.
+- [x] Callback `/admin/callback`, logout `/admin` e web origin del dominio Vercel aggiunti.
 
-Ancora da completare manualmente nel provider o nel dashboard hosting:
+Stato del deployment personale (verificato il 2026-11-29):
 
-- [ ] Collegare il repository GitHub a un nuovo progetto Vercel; l'importazione non è ancora riuscita dalla schermata Vercel e va verificato l'accesso GitHub al repository.
-- [ ] Collegare `radici-editorial-assets` al progetto Vercel (abilita l'accesso OIDC dello SDK).
-- [ ] Impostare `DATABASE_URL` come variabile segreta Vercel usando la connessione pooled Neon; non copiarla nel repository o in chat.
-- [ ] Impostare le variabili Auth0 backend su Vercel; aggiungere il dominio Vercel a callback/logout/web origins Auth0 e associare la SPA all'API con permesso `editorial:access`.
-- [ ] Effettuare un deployment e verificare `/health/live`, route pubbliche, API e callback; aggiornare canonical/social URL al dominio definitivo.
+- [x] Progetto Vercel collegato al repository; deployment Production `HKgUBitnY11C4Cfb2gsHCC4x8RYr` in stato Ready.
+- [x] Store Blob privato `radici-editorial-assets` collegato al progetto.
+- [x] Variabili PostgreSQL e OIDC impostate in Vercel; non conservarne i valori in repository o documentazione.
+- [x] Dominio Vercel configurato in Auth0 e permesso `editorial:access` assegnato alla SPA.
+- [ ] Il probe di produzione ha mostrato che `/api/health/live` e `/health/live` restituiscono 404 Vercel: il deployment precedente includeva la funzione ma non inoltrava i percorsi annidati. La correzione in `vercel.json` e `api/index.mjs` è pronta; serve un nuovo deployment e una verifica live prima di considerare l'API attiva.
+- [ ] Verificare endpoint health, API pubbliche e callback OIDC dopo il nuovo deployment; il database remoto non è ancora migrato e la console non è pronta per l'uso editoriale.
 - [ ] Eseguire `npm run api:migrate` sul database reale solo dopo aver verificato database e backup.
 - [ ] Eseguire il dry-run dell'import legacy, controllare il report e solo poi importare in modo additivo con `--apply`; JSON originali e migrazioni non devono essere cancellati.
 - [ ] Creare il primo account admin con `BOOTSTRAP_ADMIN_SUBJECT`, email e nome tramite il subject OIDC reale; rimuovere le variabili di bootstrap dopo l'operazione.

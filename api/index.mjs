@@ -16,5 +16,15 @@ const authenticate = createOidcAuthentication({
   jwksUrl: process.env['OIDC_JWKS_URL'],
   findActiveUser: (subject) => repository.findActiveUser(subject),
 });
+const app = createEditorialApp({ repository, authenticate, assetStorage });
 
-export default createEditorialApp({ repository, authenticate, assetStorage });
+export default function handler(request, response) {
+  const incomingUrl = new URL(request.url, 'http://localhost');
+  const forwardedPath = incomingUrl.searchParams.get('__vercel_path');
+  if (forwardedPath !== null) {
+    incomingUrl.searchParams.delete('__vercel_path');
+    const query = incomingUrl.searchParams.toString();
+    request.url = `/api/${forwardedPath}${query ? `?${query}` : ''}`;
+  }
+  return app(request, response);
+}
